@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Distrito 404. Una campaña interactiva de redes, programación y seguridad defensiva que funciona sin conexión.">
+<title>Distrito 404</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f1fa;--sub:#a4b5c7;--surface:#111c2a;--raised:#172636;--edge:#2e4154;--base:#09111b;--amber:#ffcf75;--cyan:#73ead6;--bad:#ff9a9d;--mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;font-family:"Segoe UI",system-ui,sans-serif;background:var(--base);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.54}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}a{color:var(--cyan)}p{margin:0;line-height:1.6}h1,h2,h3{margin:0;line-height:1.15}fieldset{margin:0;min-width:0;padding:0;border:0}legend{font-weight:700;margin-bottom:.5rem}code,pre{font-family:var(--mono)}[hidden]{display:none!important}.wrap{width:min(74rem,calc(100% - 2rem));margin:auto}.top{border-bottom:1px solid var(--edge);background:#0d1722}.bar{min-height:4.65rem;display:flex;align-items:center;justify-content:space-between;gap:.85rem}.brand{display:flex;align-items:center;gap:.7rem;font-weight:850;letter-spacing:-.035em;font-size:1.3rem;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:1px solid var(--cyan);border-radius:.65rem;color:var(--cyan);font-family:var(--mono);font-size:.8rem;letter-spacing:-.1em;transform:rotate(-5deg)}nav{display:flex;gap:.35rem;flex-wrap:wrap}.tab,.btn{padding:.62rem .85rem;color:var(--ink);background:var(--raised);border:1px solid var(--edge);border-radius:.55rem;font-weight:650}.tab{background:transparent;border-color:transparent;color:var(--sub)}.tab[aria-current=page]{color:var(--cyan);background:#1b353e;border-color:#33535e}.btn:hover:not(:disabled),.tab:hover,.choice:hover:not(:disabled),.mission:hover:not(:disabled){border-color:var(--cyan)}.btn.primary{background:var(--cyan);color:#062420;border-color:transparent}.btn.quiet{background:transparent}.btn.danger{color:var(--bad)}.statusline{color:var(--sub);font: .82rem var(--mono)}
+main{padding:1.6rem 0 3rem}.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,20rem);gap:1.4rem;align-items:end;border:1px solid #3c5364;border-radius:1rem;padding:clamp(1.2rem,3vw,2rem);background:radial-gradient(ellipse at 95% 8%,#28474b,transparent 65%),linear-gradient(125deg,#182839,#0d1826);overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#729da312 1px,transparent 1px),linear-gradient(90deg,#729da312 1px,transparent 1px);background-size:24px 24px;pointer-events:none;mask-image:linear-gradient(100deg,transparent 30%,black)}.hero>*{position:relative}.kicker{font:700 .78rem var(--mono);color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.55rem}.hero h1{font-size:clamp(2.6rem,6vw,5.3rem);letter-spacing:-.085em;line-height:.92}.hero h1 span{color:var(--cyan)}.hero p{color:#c6d6e3;margin-top:.8rem;max-width:43rem}.counter{padding:.9rem;border:1px solid #486273;border-radius:.68rem;background:#0a1724d9;display:grid;gap:.35rem}.counter strong{font:700 1.45rem var(--mono);color:var(--cyan)}progress{width:100%;height:.65rem;accent-color:var(--cyan)}.layout{display:grid;grid-template-columns:minmax(15.5rem,19rem) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}.panel{border:1px solid var(--edge);border-radius:.9rem;background:var(--surface);padding:clamp(.85rem,2.5vw,1.4rem);min-width:0}.side{padding:.75rem}.side h2{font-size:1.02rem;margin:.3rem .35rem .75rem}.district{border:1px solid var(--edge);background:#10202e;border-radius:.6rem;margin-bottom:.45rem}.district summary{padding:.68rem;cursor:pointer;font-weight:700;display:flex;gap:.5rem;align-items:center;list-style:none}.district summary::-webkit-details-marker{display:none}.district summary::before{content:"+";font-family:var(--mono);color:var(--cyan)}.district[open] summary::before{content:"−"}.district summary span:last-child{margin-left:auto;font: .78rem var(--mono);color:var(--sub)}.mission-list{display:grid;gap:.28rem;padding:.15rem .45rem .45rem}.mission{width:100%;text-align:left;display:flex;gap:.55rem;align-items:start;padding:.47rem .55rem;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:.4rem;font-size:.9rem}.mission[aria-current=true]{border-color:#446474;background:#223b48;color:var(--cyan)}.mission i{min-width:2ch;font: .8rem var(--mono);color:var(--amber);padding-top:.14rem}.mission small{margin-left:auto;color:var(--amber);white-space:nowrap}.work-head{border-bottom:1px solid var(--edge);padding-bottom:1rem;margin-bottom:1rem}.work-head h2{font-size:clamp(1.5rem,4vw,2.35rem);letter-spacing:-.045em;margin-bottom:.45rem}.work-head p,.sub{color:var(--sub)}.badge{display:inline-block;border:1px solid var(--edge);padding:.26rem .5rem;border-radius:.35rem;color:var(--cyan);font: .76rem var(--mono);margin-right:.3rem;margin-bottom:.55rem}.workspace{display:grid;gap:.8rem}.workspace h3{font-size:1.04rem}.choice,.log,.route-node{border:1px solid var(--edge);background:#152637;color:var(--ink);border-radius:.52rem;text-align:left;padding:.65rem .75rem}.choice[aria-pressed=true],.log[aria-pressed=true],.route-node[aria-pressed=true]{border-color:var(--cyan);background:#233e47;color:var(--cyan)}.choices{display:flex;flex-wrap:wrap;gap:.44rem}.fields{display:grid;gap:.75rem}.field{border-bottom:1px solid #263b4e;padding-bottom:.75rem}.field:last-child{border:0}.log-list,.steps,.results{display:grid;gap:.4rem}.log{font:.86rem/1.4 var(--mono)}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.4rem}.message{padding:.65rem .75rem;border-left:3px solid var(--amber);background:#252a31;border-radius:.25rem;color:var(--ink)}.message.ok{border-color:var(--cyan);background:#162f33}.message.error{border-color:var(--bad);background:#30242e}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#091522;color:#b5fae9;padding:1rem;border:1px solid var(--edge);border-radius:.55rem;margin:0;font-size:.93rem;line-height:1.5}.listitem{display:flex;gap:.6rem;align-items:center;background:#152637;border:1px solid var(--edge);border-radius:.48rem;padding:.55rem .65rem}.listitem>span:nth-child(2){flex:1}.listitem .position{font: .86rem var(--mono);color:var(--amber)}.move{display:flex;gap:.3rem}.move .btn{padding:.32rem .55rem}.route-map{position:relative;height:13rem;border:1px solid var(--edge);border-radius:.7rem;background:linear-gradient(#59758822 1px,transparent 1px),linear-gradient(90deg,#59758822 1px,transparent 1px),#0a1724;background-size:19px 19px;overflow:hidden}.edge{height:3px;background:#608596;position:absolute;transform-origin:left center;pointer-events:none}.route-node{position:absolute;transform:translate(-50%,-50%);padding:.36rem .5rem;text-align:center;font-size:.82rem;max-width:28%;z-index:1}.route-node:disabled{opacity:.8}.route-path{font:.85rem/1.5 var(--mono);color:var(--cyan);overflow-wrap:anywhere}.route-key{font:.8rem/1.45 var(--mono);color:var(--sub);overflow-wrap:anywhere}.completion{padding:1rem;border:1px solid #43665f;border-radius:.75rem;background:#153139}.completion strong{color:var(--cyan)}.gloss{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem}.gloss article,.stats-grid article{border:1px solid var(--edge);padding:.76rem;border-radius:.55rem;background:#142432}.gloss p{color:var(--sub);margin-top:.3rem;font-size:.93rem}.search{width:min(100%,30rem);border:1px solid var(--edge);background:#0c1723;color:var(--ink);padding:.65rem .8rem;border-radius:.5rem;margin-top:.7rem;font-size:1rem}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;margin:1rem 0}.big{display:block;font:700 1.65rem var(--mono);color:var(--cyan);margin-bottom:.2rem}.content-panel{margin-top:1rem}.content-panel>p,.content-panel h3:not(:first-child){margin-top:.7rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip{position:absolute;z-index:10;background:#09111b;padding:.7rem;transform:translateY(-110%)}.skip:focus{transform:none}.mobile-jump{display:none}
+@media(max-width:850px){.statusline{display:none}.layout{grid-template-columns:minmax(12rem,15rem) minmax(0,1fr)}}
+@media(max-width:650px){.wrap{width:calc(100% - 1rem)}.bar{align-items:start;flex-direction:column;padding:.65rem 0;gap:.4rem}.tab{padding:.5rem .58rem;font-size:.9rem}.hero,.layout{grid-template-columns:1fr}.hero{gap:.85rem}.hero h1{font-size:3.35rem}.counter{display:grid;grid-template-columns:auto 1fr;align-items:center}.counter progress{grid-column:1/-1}.side{grid-row:2}.mobile-jump{display:inline-block}.route-map{height:11rem}.route-node{font-size:.71rem}}
+
+.answer-grid,.query-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem}
+.answer-entry{display:grid;align-content:start;gap:.4rem;font-weight:700;min-width:0}
+.answer-entry input,.answer-entry select{width:100%;min-width:0;border:1px solid #496477;border-radius:.45rem;background:#091522;color:var(--ink);padding:.58rem .62rem;font: .89rem var(--mono)}
+.table-wrap{overflow:auto;border:1px solid var(--edge);border-radius:.55rem}
+.table-wrap table{border-collapse:collapse;width:100%;font:.85rem var(--mono)}
+.table-wrap caption{padding:.62rem;text-align:left;color:var(--cyan);background:#0d1c2a;font-weight:700}
+.table-wrap th,.table-wrap td{padding:.5rem .65rem;text-align:left;border-top:1px solid var(--edge);white-space:nowrap}
+.table-wrap tbody tr:nth-child(even){background:#152637}.task-chip{color:var(--cyan);background:#0c1a28;border:1px solid var(--edge);border-radius:.45rem;padding:.54rem .68rem;width:max-content}
+.guide{display:grid;gap:.45rem;margin-top:.9rem}.lesson{padding:.15rem .75rem .75rem}.lesson p+p{margin-top:.5rem}
+
+.patrol{max-width:52rem;margin-inline:auto}.patrol-banner{display:flex;justify-content:space-between;align-items:center;gap:.9rem;padding:1rem;border:1px solid #4d696e;border-radius:.75rem;background:radial-gradient(ellipse at 95% 5%,#33484a,transparent 85%),#152637}
+.patrol-banner h2{font-size:clamp(1.55rem,4.5vw,2.6rem);letter-spacing:-.055em}.patrol-hearts{text-align:right;display:grid;gap:.2rem;white-space:nowrap}.patrol-hearts strong{color:#ffa4aa;font:700 1.9rem var(--mono);letter-spacing:.1em}.patrol-hearts span{color:var(--sub);font-size:.85rem}.patrol-help{margin-top:1rem;padding:.7rem;border:1px solid var(--edge);border-radius:.6rem}.patrol-help summary{cursor:pointer;font-weight:700}.patrol-help p{margin-top:.55rem}.patrol-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.patrol-stats .big{overflow-wrap:anywhere}.patrol-hearts.hit{animation:register-hit .35s ease-out}@keyframes register-hit{50%{transform:scale(1.1);filter:brightness(1.45)}}@media(prefers-reduced-motion:reduce){.patrol-hearts.hit{animation:none}}@media(max-width:420px){.patrol-banner{padding:.7rem}.patrol-stats article{font-size:.82rem;padding:.5rem}.patrol-stats .big{font-size:1.2rem}}
+
+.shop-intro,.shop-head{display:flex;justify-content:space-between;align-items:end;gap:.65rem;flex-wrap:wrap;margin-bottom:.8rem}.shop-intro h2{font-size:clamp(1.6rem,5vw,2.5rem);letter-spacing:-.045em}.credit-wallet{display:grid;gap:.25rem;border:1px solid #716041;border-radius:.65rem;padding:.65rem .85rem;background:#302c29}.credit-wallet strong{font:800 1.5rem var(--mono);color:var(--amber)}.credit-wallet span{font-size:.85rem;color:#e2d0a8}
+.alias-form{display:grid;gap:.37rem;margin:.95rem 0}.alias-form label{font-weight:650}.alias-form div{display:flex;gap:.4rem}.alias-form input{max-width:22rem;width:100%;min-width:0;border:1px solid var(--edge);border-radius:.5rem;background:#0a1825;color:var(--ink);padding:.58rem .66rem}.equipped-cards,.item-grid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:.7rem 0}.equipped-cards article,.item-grid article{min-width:0;background:#152637;border:1px solid var(--edge);border-radius:.65rem;padding:.75rem}.equipped-cards p{font-size:.93rem;color:var(--sub);margin-top:.28rem}.shop-head{margin-top:1.25rem}.shop-shelves{display:flex;gap:.4rem;flex-wrap:wrap;margin:.65rem 0}.shop-shelves button{padding:.42rem .59rem}.item-grid article{display:grid;gap:.42rem;grid-template-rows:auto auto 1fr auto}.item-grid article p{font-size:.88rem}.item-icon{font-size:1.65rem}.item-footer{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex-wrap:wrap}.item-state{color:var(--amber);font-size:.82rem}.item-footer .btn{padding:.46rem .56rem}.briefing-grid .btn{margin-top:.55rem}.briefing-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}#room-message{color:var(--cyan)}#room-message:empty{display:none}
+@media(max-width:540px){}
+
+:root{--base:#080d17;--surface:#101a2a;--raised:#172638;--edge:#283b52;--ink:#edf5ff;--sub:#b1c1d4;--amber:#ffd189;--cyan:#83f4d6;--zone:#73ead6}
+body{background:radial-gradient(ellipse at 50% -135px,#202a44,transparent 51rem),var(--base)}
+.top{background:#0a1420ee;border-color:#293c54}.bar{gap:.75rem}.brand-mark{border-radius:.35rem;background:linear-gradient(135deg,#235450,#142b3e);box-shadow:inset 0 0 0 2px #0c2432,0 0 16px #69e8d63a}.tab{font-size:.91rem}.tab[aria-current=page]{box-shadow:inset 0 -2px var(--cyan);border-color:#355365}.hero{min-height:clamp(15rem,28vw,21rem);background:linear-gradient(115deg,#152437,#0c1725 68%);border-color:#466078;isolation:isolate;align-items:end;box-shadow:0 1.1rem 2.4rem #03091491}
+.hero::before{z-index:1;mask-image:linear-gradient(90deg,black 10%,transparent 61%);opacity:.76}.hero-city{position:absolute;z-index:0;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:center 55%;image-rendering:pixelated;mask-image:linear-gradient(90deg,transparent 0%,#000 37%);pointer-events:none}.hero:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(0deg,#08111dba,transparent 56%)}.hero-main,.hero .counter{z-index:2}.hero h1{font-weight:900;text-shadow:0 .08em .26em #000a}.hero h1 span{text-shadow:0 0 .48em #62eccc4d,0 .08em .21em #0008}.hero .counter{background:#07141be8;backdrop-filter:blur(9px);border-color:#628187;color:#e8f4ff}.hero-main p{max-width:34ch}
+.panel{box-shadow:0 .55rem 1.45rem #03081373}.mission-pane{border-top:2px solid var(--zone);background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--zone) 13%,transparent),transparent 52%),var(--surface)}.work-head h2{font-weight:800}.mission-pane .badge,.mission-pane .kicker{color:var(--zone)}.district{border-left:3px solid var(--zone);background:#102030}.district summary::before{color:var(--zone)}.district summary span:nth-child(1){color:var(--zone)}.district .mission[aria-current=true]{border-color:var(--zone);box-shadow:inset .2rem 0 var(--zone);color:var(--zone);background:color-mix(in srgb,var(--zone) 14%,#102030)}.district .mission:hover:not(:disabled){border-color:var(--zone)}
+[data-zone="0"],[data-zone="6"]{--zone:#80e8c9}[data-zone="1"],[data-zone="7"]{--zone:#8acaff}[data-zone="2"],[data-zone="8"]{--zone:#ffcb85}[data-zone="3"],[data-zone="10"]{--zone:#e3a7ff}[data-zone="4"],[data-zone="9"]{--zone:#f2a9aa}[data-zone="5"],[data-zone="11"]{--zone:#a6c1ff}
+.route-map{background:radial-gradient(circle,#86c0db44 1px,transparent 1px),linear-gradient(135deg,#112c40,#0a1726);background-size:16px 16px,100% 100%;border-color:#40627b}.edge{background:#4a8f9a;box-shadow:0 0 5px #62e1d285;height:2px}.route-node{border-color:#6e8a9f;background:#162d40;font-weight:700;box-shadow:0 0 0 3px #10212f80}.route-node[aria-pressed=true]{border-color:var(--cyan);box-shadow:0 0 14px #71ebca75}.code{box-shadow:inset .2rem 0 #397c7b}.completion{background:linear-gradient(125deg,#113438,#143047);box-shadow:inset 0 1px #83f4d64d}.patrol-banner{position:relative;background:repeating-linear-gradient(120deg,transparent,transparent 29px,#5b98a916 30px,#5b98a916 32px),linear-gradient(110deg,#173452,#1b4348)}.patrol-hearts strong{text-shadow:0 0 .65rem #df737578}
+.edge.active{background:var(--cyan);box-shadow:0 0 8px #83f4d6bb;height:3px}.room-shelf{border:1px solid #57768d;border-radius:.85rem;overflow:hidden;background:#0c1827}.room-image{width:100%;display:block;aspect-ratio:480/252;image-rendering:pixelated;background:linear-gradient(#263b52 63%,#263446 63%)}.room-controls{display:flex;flex-wrap:wrap;gap:.38rem;padding:.57rem;background:linear-gradient(100deg,#132638,#172d3c);border-top:1px solid #446581}.decor{display:flex;gap:.4rem;align-items:center;padding:.39rem .5rem;background:#0d1d2b;border:1px solid #456173;color:var(--ink);border-radius:.42rem;text-align:left;max-width:100%}.decor:hover{border-color:var(--cyan)}.decor>span{font-size:.95rem;line-height:1}.decor>small{font:.7rem var(--mono);overflow-wrap:anywhere}.decor[data-tint=mint]{border-color:#47977e}.decor[data-tint=gold]{border-color:#9c754b}.decor[data-tint=violet]{border-color:#8966b2}.decor[data-tint=sky]{border-color:#648ab9}
+.item-grid article{background:linear-gradient(145deg,#162d41,#132331);border-top:2px solid #3a7e87}.item-icon{display:grid;place-items:center;width:2.55rem;height:2.55rem;background:#0a1d2c;border:1px solid #37566b;border-radius:.55rem}.credit-wallet{background:linear-gradient(140deg,#403429,#211f29);box-shadow:inset 0 1px #eac68450}.briefing-grid article{background:linear-gradient(140deg,#152a3c,#111f2d);border-top:2px solid #406e8a}
+@media(max-width:650px){.hero{min-height:18rem;padding-top:2.7rem}.hero-city{width:100%;opacity:.75;mask-image:linear-gradient(0deg,#000 0%,#000 80%,transparent 100%);object-position:56% bottom}.hero:after{background:linear-gradient(90deg,#071323c9,transparent 95%),linear-gradient(0deg,#08111de0,transparent 65%)}.hero-main p{max-width:32ch}.room-controls{gap:.28rem}.decor>small{font-size:.65rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al juego</a>
+<header class="top"><div class="wrap bar"><div class="brand"><span class="brand-mark" aria-hidden="true">404</span> Distrito 404</div>
+<nav aria-label="Secciones"><button class="tab" data-view="campaign">Campaña</button><button class="tab" data-view="endless">Turno infinito</button><button class="tab" data-view="practice">Laboratorio</button><button class="tab" data-view="workshop">Taller</button><button class="tab" data-view="ranks">Récords</button><button class="tab" data-view="briefs">Tablón</button><button class="tab" data-view="guide">Guía</button><button class="tab" data-view="glossary">Glosario</button><button class="tab" data-view="profile">Progreso</button></nav>
+<span class="statusline">● SIMULACIÓN LOCAL</span></div></header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="title"><canvas class="hero-city" id="district-city" width="480" height="268" aria-hidden="true"></canvas><div class="hero-main"><p class="kicker">Equipo técnico municipal</p><h1 id="title">Distrito <span>404</span></h1><p>Una ciudad sin servicio. Doce distritos, dos campañas. Reconstruye redes, corrige código y protege sistemas mientras aprendes.</p></div><div class="counter"><strong id="hero-progress">0 / 60</strong><span>misiones completadas</span><progress id="progress-bar" value="0" max="60" aria-label="Misiones completadas"></progress></div></section>
+<div id="app"></div><div id="announce" class="sr-only" role="status" aria-atomic="true"></div>
+<noscript><p class="panel content-panel">Activa JavaScript para jugar. La campaña funciona sin conexión.</p></noscript>
+</main>
+<script>
+
+const districts = [
+ ["Biblioteca Central","El apagón del catálogo","Redes y primeros pasos","📚"],
+ ["Puerto de Datos","La carga que no llega","Direccionamiento y servicios","◈"],
+ ["Taller Municipal","Operación código limpio","Desarrollo y pruebas","⌘"],
+ ["Centro de Operaciones","Turno de vigilancia","Ciberseguridad defensiva","⬡"],
+ ["Hospital Aurora","Continuidad del servicio","Recuperación y privacidad","✚"],
+ ["Distrito 404","La última restauración","Misiones integradas","▣"]
+];
+const missions = [
+{ title:"El catálogo desaparecido", type:"route", brief:"Las mesas de lectura perdieron el catálogo. La impresora todavía responde. Reconstruye el camino del equipo al catálogo local.", concept:"Un switch conecta equipos de una red local. Un router conecta redes diferentes.", hint:"El catálogo está en la misma red que el terminal. Busca la ruta más directa que siga los enlaces.", nodes:["Terminal","Switch","Router","Catálogo","Impresora"], edges:[[0,1],[1,2],[1,3],[1,4]], path:[0,1,3], transfer:["¿Qué equipo conecta al terminal con el catálogo local?",["El switch","La impresora","Un servidor DNS externo"],0,"El switch reenvía tráfico en la red local."] },
+{ title:"Luces en el armario", type:"logs", brief:"Solo el terminal B perdió conectividad. El inventario lo sitúa en el puerto 07. Selecciona los dos registros que delimitan el problema físico.", concept:"Correlaciona el puerto y la hora con el síntoma antes de sustituir equipos.", hint:"Busca un cambio de estado del enlace 07 y una confirmación independiente del terminal B.", logs:["09:01 Puerto 02 · enlace activo","09:03 Puerto 07 · enlace caído","09:03 Terminal B · cable desconectado","09:04 Servicio NTP · sincronizado"], keys:[1,2], transfer:["¿Qué compruebas primero en el puesto B?",["El cable y ambos conectores","El código del catálogo","La contraseña de todos los usuarios"],0,"Un enlace caído en un solo puerto apunta primero al tramo local."] },
+{ title:"Una dirección para cada equipo", type:"config", brief:"El terminal C se incorpora a la red. El plan le reserva 192.168.10.42, prefijo /24 y puerta de enlace 192.168.10.1.", concept:"Una IP identifica al equipo. El prefijo define la red local y la puerta de enlace permite llegar a otras redes.", hint:"Respeta el plan. Una dirección de otra subred cambiaría qué equipos considera locales.", fields:[["Dirección IP",["192.168.20.42","192.168.10.42"],1],["Prefijo",["/16","/24"],1],["Puerta de enlace",["192.168.10.1","192.168.10.42"],0]], transfer:["¿Qué servicio puede asignar estos parámetros automáticamente?",["DNS","HTTPS","DHCP"],2,"DHCP entrega parámetros de red a los clientes configurados para obtenerlos."] },
+{ title:"Libros sin ejemplares",type:"code", task:"availability",brief:"La etiqueta muestra disponible incluso cuando quedan cero ejemplares. Repara la condición y ejecuta las pruebas.",concept:"Una comparación debe representar exactamente el límite del negocio. Cero ejemplares implica que el libro está agotado.",hint:"Prueba los valores a ambos lados del límite, incluido cero.",transfer:["¿Qué entrada detecta mejor este fallo?",["100","0","20"],1,"Cero separa las entradas que deben dar resultados distintos."]},
+{ title:"Llaves del catálogo",type:"config",brief:"Lectores consultan libros. Bibliotecarios actualizan ejemplares. Las cuentas nuevas llegan sin aprobación administrativa.",concept:"El principio de mínimo privilegio asigna únicamente los permisos necesarios para una tarea.",hint:"Los lectores necesitan ver el catálogo. Editar ejemplares corresponde al personal.",fields:[["Lectores",["Administración","Solo lectura"],1],["Bibliotecarios",["Editar ejemplares","Gestionar identidades"],0],["Cuenta sin aprobar",["Acceso completo","Sin acceso"],1]],transfer:["¿Cómo habilitas a una bibliotecaria temporal?",["Le das la cuenta del administrador","Le asignas el rol necesario con caducidad","Desactivas el control de permisos"],1,"Un permiso limitado y con caducidad reduce la exposición."]},
+{ title:"De la biblioteca al puerto",type:"route",brief:"El lector debe consultar el archivo del puerto atravesando el enlace municipal. El switch local solo da acceso a la primera red.",concept:"El tráfico dirigido a otra red pasa por la puerta de enlace y los equipos de enrutamiento intermedios.",hint:"El camino termina en el archivo remoto y cruza ambos routers.",nodes:["Lector","Switch","Router A","Router B","Archivo","Impresora"],edges:[[0,1],[1,2],[2,3],[3,4],[1,5]],path:[0,1,2,3,4],transfer:["¿A quién envía el lector los paquetes de destino remoto?",["A su puerta de enlace","A cualquier impresora","A la dirección de broadcast"],0,"La puerta de enlace es el siguiente salto del lector para destinos remotos."]},
+{ title:"Direcciones que se agotan",type:"config",brief:"Dos sensores usan una IP fija. Los visitantes deben recibir parámetros automáticamente y los sensores no deben sufrir conflictos.",concept:"DHCP puede repartir direcciones de un conjunto definido. Las asignaciones fijas deben coordinarse con ese conjunto.",hint:"Separa las direcciones fijas del rango dinámico.",fields:[["Visitantes",["DHCP","Todos con una misma dirección"],0],["Direcciones fijas",["Dentro del rango sin reservas","Fuera del rango dinámico"],1],["Conflicto de IP",["Identificar y renumerar el duplicado","Reiniciar el DNS"],0]],transfer:["¿Qué dato permite reconocer un arrendamiento DHCP temporal?",["La fuente del logotipo","El código HTTPS","La fecha de expiración"],2,"El arrendamiento tiene una duración y puede renovarse."]},
+{ title:"El nombre cruzado",type:"logs",brief:"La aplicación carga por su dirección correcta, pero el nombre inventario.test apunta a un equipo antiguo. Selecciona las dos evidencias que indican un problema de resolución.",concept:"DNS traduce nombres a direcciones. Si el servicio funciona con la dirección correcta, comprueba qué dirección entrega el nombre.",hint:"Compara la respuesta del nombre y la prueba directa en la dirección esperada.",logs:["10:01 DNS · inventario.test → 192.168.20.19","10:02 HTTP directo · 192.168.20.50 → OK","10:02 Cable del archivo · enlace activo","10:03 Copia semanal · terminada"],keys:[0,1],transfer:["¿Qué dato ayuda a saber cuánto puede sobrevivir una respuesta DNS en caché?",["El TTL","El puerto Ethernet","El tamaño del monitor"],0,"El TTL indica durante cuánto tiempo puede conservarse una respuesta en caché."]},
+{ title:"Certificado bajo revisión",type:"order",brief:"Un servicio presenta una advertencia de certificado. Organiza una respuesta segura antes de reabrir el acceso.",concept:"TLS cifra el transporte. Validar el certificado y el nombre ayuda a autenticar el servidor.",hint:"Primero pausa el acceso. Luego comprueba qué está fallando y valida la corrección antes de reabrir.",steps:["Pausar el uso del servicio","Verificar nombre, vigencia y confianza del certificado","Corregir la configuración del servicio","Validar la conexión y reabrir"],transfer:["¿Qué significa que una conexión HTTPS tenga un certificado válido?",["Que la aplicación carece de errores","Que se verificó la identidad del servidor para ese nombre","Que el dispositivo jamás puede ser comprometido"],1,"El certificado aporta autenticación del servidor. La aplicación sigue necesitando sus propios controles."]},
+{ title:"Una red para invitados",type:"config",brief:"Los visitantes necesitan Internet. Los dispositivos de inventario y el panel interno deben quedar en la red de operación.",concept:"La segmentación crea límites entre grupos de sistemas. Las reglas entre segmentos controlan qué tráfico los cruza.",hint:"Permite únicamente la salida necesaria desde invitados. Mantén el inventario en el segmento interno.",fields:[["Segmento de visitantes",["Invitados","Inventario"],0],["Visitantes → panel interno",["Permitir","Denegar"],1],["Visitantes → Internet",["Permitir según política","Bloquear siempre"],0]],transfer:["¿Qué valida que la separación funciona?",["El nombre de la red solamente","Cambiar el fondo del panel","Probar un acceso permitido y uno que deba quedar bloqueado"],2,"Las dos pruebas distinguen una segmentación funcional de un bloqueo total."]},
+{ title:"Mensajes con espacios",type:"code",task:"normalize",brief:"El buscador no reconoce una entrada cuando llega con espacios exteriores y mayúsculas. Normaliza sin modificar espacios interiores.",concept:"Normalizar una entrada define cómo comparar representaciones equivalentes antes de buscar.",hint:"Combina la eliminación de espacios exteriores con una conversión consistente a minúsculas.",transfer:["¿Por qué preservar los espacios interiores?",["Pueden distinguir palabras y forman parte del dato","Los espacios interiores siempre cancelan el programa","Porque las pruebas nunca deberían probar texto"],0,"La normalización solo debe cambiar lo que exige el contrato."]},
+{ title:"Totales que no cuadran",type:"code",task:"total",brief:"El sistema cobra una tarifa por unidad. En una orden con cinco unidades a tres créditos cada una se esperan quince créditos.",concept:"Las pruebas con entradas diferentes detectan funciones que funcionan por coincidencia en un caso.",hint:"El total escala proporcionalmente con la cantidad. Comprueba también cantidad cero.",transfer:["¿Qué caso ayuda a cubrir un límite válido?",["Cantidad 0","Cambiar el color de la interfaz","Eliminar todas las pruebas"],0,"La cantidad cero comprueba un extremo del dominio permitido."]},
+{ title:"El JSON inesperado",type:"config",brief:"La API de turnos acepta un campo semántico llamado nombre. Encuentra la respuesta adecuada en cada caso según el contrato local.",concept:"Un contrato de API especifica datos esperados, resultados y errores que los clientes pueden manejar.",hint:"Distingue solicitud válida, entrada incompleta y recurso inexistente.",fields:[["Creación exitosa",["201 Created","404 Not Found"],0],["Nombre obligatorio ausente",["200 OK","400 Bad Request"],1],["Turno inexistente",["404 Not Found","201 Created"],0]],transfer:["¿Qué le das a un cliente ante un error de validación?",["La contraseña del servicio","Un mensaje sobre el campo y cómo corregirlo","Un volcado interno completo"],1,"Un error claro ayuda a corregir la solicitud sin revelar detalles internos."]},
+{ title:"Una revisión antes de integrar",type:"order",brief:"Un cambio de horarios está listo para revisión. Reconstruye un flujo de trabajo sencillo con Git.",concept:"Una rama permite trabajar en un cambio de forma independiente. Una revisión compara cambios y resultados de pruebas antes de integrarlos.",hint:"Parte de una rama, prepara el cambio comprobado y finalmente intégralo.",steps:["Crear una rama de trabajo","Cambiar el código y ejecutar las pruebas","Crear el commit y abrir la revisión","Integrar el cambio aprobado"],transfer:["¿Qué debe describir un buen mensaje de commit?",["La contraseña de la cuenta","Solo el número de líneas","El propósito del cambio"],2,"Un mensaje que resume el propósito ayuda a revisar e investigar cambios."]},
+{ title:"Guardia del filtro",type:"code",task:"active",brief:"El panel mezcla solicitudes cerradas y abiertas. El filtro debe aceptar exclusivamente las que estén abiertas.",concept:"Al corregir un predicado, prueba tanto la entrada aceptada como una que debe excluirse.",hint:"Busca una comparación exacta con el estado indicado en el requisito.",transfer:["¿Qué prueba ayuda a evitar la regresión?",["Una que verifica que cerrado queda fuera","Una que acepta cualquier resultado","Una que omite el filtro"],0,"El caso excluido detecta que no se amplíe el conjunto por error."]},
+{ title:"Aviso con urgencia",type:"logs",brief:"El equipo recibió un mensaje que exige abrir un adjunto e iniciar sesión. El directorio interno permite contrastar el origen. Marca dos señales relevantes.",concept:"Un mensaje inesperado acompañado de presión y un remitente discordante merece verificación por otro canal.",hint:"Busca quién envió el mensaje y qué intenta que hagas de inmediato.",logs:["Directorio · soporte confirmado: asistencia@municipio.test","Correo · remitente: asistencia@municipio-servicios.test","Cuerpo · abre el adjunto y confirma tu clave en 10 minutos","Reloj · martes, 14:05"],keys:[1,2],transfer:["¿Cuál es el siguiente paso?",["Validar por un canal conocido y reportar el mensaje","Reenviar el adjunto a toda la oficina","Responder con tu contraseña"],0,"La verificación independiente evita confiar en los datos que vienen dentro del mismo mensaje."]},
+{ title:"Segundo factor",type:"config",brief:"Hay que reforzar el acceso del personal de operaciones. Define una política de autenticación y recuperación.",concept:"La autenticación multifactor combina factores de tipos diferentes. La recuperación debe mantener un nivel de protección coherente.",hint:"Una segunda contraseña sigue siendo el mismo tipo de factor.",fields:[["Inicio de sesión",["Contraseña y dispositivo registrado","Dos contraseñas"],0],["Códigos de recuperación",["Canal público","Custodia privada"],1],["Pérdida del dispositivo",["Verificar identidad antes de recuperar","Desactivar controles para todos"],0]],transfer:["¿Qué debe hacer el equipo con una solicitud de factor que nadie inició?",["Aprobar para que desaparezca","Rechazar y reportar","Compartir el código en el chat"],1,"Una aprobación inesperada puede autorizar una sesión ajena."]},
+{ title:"Separar señal y ruido",type:"logs",brief:"Identifica dos eventos asociados con la misma cuenta de servicio y el mismo intervalo. La tarea es correlacionar, no atribuir el incidente.",concept:"La correlación combina identidad, tiempo y acción para armar una hipótesis que luego se verifica.",hint:"Busca identidad svc-turnos y sucesos cercanos a las 18:04.",logs:["18:03 Copia · estado correcto","18:04 svc-turnos · inicio desde estación no registrada","18:05 svc-turnos · cambio de rol","19:10 visitante-9 · cierre de sesión"],keys:[1,2],transfer:["¿Qué necesitas antes de atribuir el evento a una persona?",["Corroboración con fuentes adicionales","La suposición más popular","Borrar las evidencias antiguas"],0,"La coincidencia aporta una hipótesis, con más datos se puede evaluar la atribución."]},
+{ title:"Cerrar la fuga de permisos",type:"config",brief:"Una cuenta de informes heredó privilegios de administración. Debe poder consultar estadísticas agregadas.",concept:"Los permisos heredados cuentan igual que los directos. Revisa ambos al recortar acceso.",hint:"Localiza la pertenencia que da administración y conserva solo lectura sobre la información necesaria.",fields:[["Grupo administrativo heredado",["Mantener","Retirar"],1],["Permiso sobre informes agregados",["Solo lectura","Control total"],0],["Verificación posterior",["Pruebas de acceso permitido y denegado","Solo ver el nombre del grupo"],0]],transfer:["¿Qué comprueba una prueba de acceso denegado?",["Que el recurso dejó de existir","Que el permiso excesivo se retiró","Que las estadísticas son correctas"],1,"Un acceso que ya no procede debe quedar explícitamente bloqueado."]},
+{ title:"La primera hora",type:"order",brief:"Se confirma una sesión anómala. El equipo tiene autorización sobre la cuenta y las evidencias. Ordena la respuesta del turno.",concept:"Una respuesta coordinada registra el alcance, limita el impacto, recupera la operación y extrae lecciones.",hint:"Registra el evento y escala. Contén antes de restaurar el acceso normal.",steps:["Documentar el evento y escalar por el canal de incidentes","Revocar la sesión afectada y conservar evidencias","Restaurar el acceso seguro y comprobar actividad","Cerrar con medidas de seguimiento"],transfer:["¿Qué documentas durante la contención?",["Hora, acción, alcance y responsable","Solo el nombre del turno","Únicamente el último mensaje"],0,"Una cronología deja constancia de las decisiones y facilita la investigación posterior."]},
+{ title:"Copia que sí vuelve",type:"order",brief:"Un archivo operativo se dañó. Hay una copia verificada de esta mañana. Prepara una restauración responsable.",concept:"Una copia aporta valor cuando se puede restaurar y comprobar. La recuperación también debe considerar qué cambios recientes quedaron fuera.",hint:"Comprueba la restauración antes de reemplazar el servicio activo.",steps:["Determinar el alcance y elegir la versión de la copia","Restaurar en un entorno aislado","Validar integridad y funciones básicas","Publicar la recuperación autorizada"],transfer:["Si el último respaldo es de hace cuatro horas, ¿qué debes evaluar?",["Si el color del servidor coincide","Qué datos posteriores habría que recuperar por otra vía","Si el archivo tiene un nombre fácil"],1,"El punto de recuperación determina qué cambios podrían quedar fuera."]},
+{ title:"Alertas del turno clínico",type:"logs",brief:"Hay que decidir si la API de citación falló. Selecciona dos señales de monitoreo que muestren degradación desde perspectivas distintas.",concept:"Una tasa de errores elevada y una prueba de usuario fallida aumentan la confianza de que existe un problema real.",hint:"Relaciona la métrica del servidor con una acción visible para el usuario.",logs:["07:00 Inventario · 19 equipos en línea","07:04 API de citación · 5xx sube del 1 % al 35 %","07:05 Prueba sintética · no puede reservar una cita","07:10 Almacén · lámparas revisadas"],keys:[1,2],transfer:["¿Qué alerta puede aproximarse mejor a la experiencia del usuario?",["Una prueba que realiza una acción habitual","La fecha del último cambio de icono","El número de sillas de la oficina"],0,"Una prueba sintética puede observar si una tarea de usuario se completa."]},
+{ title:"Datos que sí hacen falta",type:"config",brief:"Para gestionar un turno basta un identificador y un horario. El tablero público solo debe mostrar conteos por franja.",concept:"Minimizar datos reduce el impacto de una exposición. Los tableros públicos deben usar el menor detalle compatible con su propósito.",hint:"Separa los datos operativos del resumen público y limita la retención.",fields:[["Registro de turno",["Identificador y horario","Expediente completo"],0],["Tablero público",["Nombres y horarios","Conteos por franja"],1],["Conservación",["Plazo definido según la finalidad","Guardar indefinidamente por defecto"],0]],transfer:["¿Por qué publicar conteos en vez de identificadores?",["Porque los conteos siempre son secretos","Porque el tablero cumple su objetivo con menos exposición","Porque impide errores de red"],1,"La información agregada puede responder la pregunta sin revelar registros individuales."]},
+{ title:"Un turno duplicado",type:"code",task:"capacity",brief:"El sistema debe aceptar una reserva solo cuando el número de reservas sea menor que el límite.",concept:"Define bien el límite de capacidad y prueba el caso exacto de igualdad.",hint:"Cuando las reservas igualan el máximo ya no queda una plaza.",transfer:["En una aplicación real, ¿qué también debe proteger la última plaza?",["Una operación atómica en el almacenamiento","Un texto rojo solamente","Un nombre distinto para el botón"],0,"La comparación por sí sola no evita que dos solicitudes concurrentes tomen la última plaza."]},
+{ title:"Cambio con recuperación",type:"order",brief:"Una actualización de citación se lanzará con un grupo pequeño. Ordena los pasos con un mecanismo para volver atrás.",concept:"Un despliegue gradual reduce el impacto potencial. Debe tener señales de éxito y un método viable de reversión.",hint:"Define límites de aceptación antes de desplegar y monitorea el grupo piloto.",steps:["Fijar métricas, umbrales y plan de reversión","Desplegar al grupo piloto","Revisar métricas y tareas reales","Ampliar si es estable o revertir si supera los límites"],transfer:["¿Qué señal debe activar la reversión?",["El umbral de error acordado se supera","El color del panel cambió","La reunión terminó"],0,"Un umbral objetivo facilita decidir a tiempo."]},
+{ title:"Ruta de contingencia",type:"route",brief:"El enlace principal está caído y se eliminó del mapa. Conduce la consola por el enlace alternativo hasta el servicio de turnos.",concept:"La redundancia se verifica comprobando que el camino secundario funciona bajo una falla real o simulada.",hint:"Desde el router principal, toma el enlace alternativo hacia el centro de datos.",nodes:["Consola","Router principal","Enlace alternativo","Centro de datos","Turnos","Red de invitados"],edges:[[0,1],[1,2],[2,3],[3,4],[1,5]],path:[0,1,2,3,4],transfer:["¿Cómo sabes que la contingencia es operativa?",["Porque el diagrama es correcto","Porque un ensayo de conmutación mantiene disponible el servicio","Porque hay dos equipos del mismo color"],1,"Un ensayo valida el comportamiento que un diagrama solo propone."]},
+{ title:"Procesar solo lo válido",type:"code",task:"validAmount",brief:"El importador debe aceptar cantidades que sean enteros positivos. El archivo puede contener texto, decimales o valores negativos.",concept:"La validación comprueba tanto el tipo como el rango requerido, antes de procesar el dato.",hint:"La entrada debe ser entera y mayor que cero en la misma condición.",transfer:["¿Dónde debe volver a comprobarse una entrada validada por la interfaz?",["En el servidor que procesa los datos","Solo en el monitor","En el nombre del navegador"],0,"El servidor no puede depender únicamente de los controles de la interfaz."]},
+{ title:"Secretos del despliegue",type:"config",brief:"La nueva versión requiere una credencial de servicio. Mantén la credencial fuera del repositorio y reduce sus permisos.",concept:"Las credenciales pertenecen a almacenamiento autorizado e independiente del código. Si se exponen, hay que reemplazarlas y revisar su uso.",hint:"Elige un almacén de secretos, alcance mínimo y revocación ante exposición.",fields:[["Fuente de la credencial",["Almacén autorizado de secretos","Archivo público del repositorio"],0],["Alcance",["Administración de todo el distrito","Solo el servicio que lo requiere"],1],["Si la clave se expone",["Revocar, reemplazar y revisar actividad","Cambiar el nombre del archivo"],0]],transfer:["¿Borrar la clave del último commit resuelve una exposición?",["Sí, siempre","No. Debe revocarse y revisarse el historial y el uso","Solo si la clave tiene diez caracteres"],1,"Una clave puede seguir en el historial o haber sido copiada antes de retirarla."]},
+{ title:"Restaurar el distrito",type:"order",brief:"Tras contener el incidente, redes prepara un enlace alternativo, desarrollo valida el arreglo y operaciones planifica una recuperación por etapas.",concept:"En un incidente que afecta varias áreas, cada equipo necesita criterios compartidos y un orden de dependencias.",hint:"Una ruta estable precede la validación del servicio. Reabre gradualmente después de comprobar funciones y permisos.",steps:["Validar la conectividad de contingencia","Probar la corrección en el entorno aislado","Verificar permisos y reabrir de manera gradual","Monitorear y registrar el cierre del incidente"],transfer:["¿Qué prueba final combina las tres áreas?",["Una persona autorizada realiza la operación real por la ruta recuperada","Un ping al equipo de soporte","Una captura estática del formulario"],0,"La prueba comprueba la ruta, el comportamiento de la aplicación y el acceso autorizado."]},
+{ title:"Evaluación de guardia",type:"exam",brief:"La ciudad vuelve a operar. Resuelve cinco decisiones de guardia que combinan redes, código y seguridad defensiva.",concept:"Una buena guardia verifica hipótesis, mide resultados y registra decisiones. Usa los conceptos de toda la campaña.",hint:"Para cada decisión, elige la acción que mejor aísle el fallo o reduzca el impacto.",fields:[["El servicio responde por IP, pero no por nombre",["Examinar la resolución DNS","Aumentar memoria del cliente","Borrar el registro de cambios"],0],["La función cobra cuando la cantidad es exactamente cero",["Probar solo con cantidades grandes","Probar el caso límite cero","Cambiar la tipografía"],1],["Un visitante intenta acceder al inventario restringido",["Asignar privilegio total","Publicar los datos","Verificar segmentación y permisos"],2],["Alerta confirmada de sesión anómala",["Registrar y contener según el procedimiento","Borrar registros antes de investigar","Compartir acceso administrativo"],0],["Una copia supuestamente está sana",["Confiar solo en el nombre del archivo","Restaurar en un entorno aislado y verificar","Registrar una copia sin probarla"],1]],transfer:["¿Qué evidencia te da mayor confianza antes de declarar cerrado el incidente?",["El equipo recibió menos mensajes","El panel cambió de color","El servicio cumple las pruebas, los permisos y los indicadores previstos"],2,"El cierre requiere evidencia funcional, operativa y de seguridad."]}
+];
+const codeLabs = {
+ availability: { sig:"function disponible(ejemplares) {", options:["ejemplares >= 0","ejemplares > 0","ejemplares === 0"], evaluate:[n=>n>=0,n=>n>0,n=>n===0], tests:[["0",[0],false],["1",[1],true],["7",[7],true]] },
+ normalize: { sig:"function normalizar(texto) {", options:["texto.trim()","texto.toUpperCase()","texto.trim().toLowerCase()"], evaluate:[s=>s.trim(),s=>s.toUpperCase(),s=>s.trim().toLowerCase()], tests:[['"  HOLA  "',['  HOLA  '],'hola'],['"Dos Palabras"',['Dos Palabras'],'dos palabras'],['"  "',['  '],'']] },
+ total: { sig:"function total(cantidad, tarifa) {", options:["cantidad * tarifa","cantidad + tarifa","tarifa"], evaluate:[(a,b)=>a*b,(a,b)=>a+b,(a,b)=>b], tests:[["5, 3",[5,3],15],["0, 4",[0,4],0],["3, 2",[3,2],6]] },
+ active: { sig:"function estaAbierta(estado) {", options:['estado !== "abierta"','Boolean(estado)','estado === "abierta"'], evaluate:[s=>s!=="abierta",s=>Boolean(s),s=>s==="abierta"], tests:[['"abierta"',['abierta'],true],['"cerrada"',['cerrada'],false],['"pendiente"',['pendiente'],false]] },
+ capacity: { sig:"function puedeReservar(reservas, limite) {", options:["reservas <= limite","reservas < limite","reservas > limite"], evaluate:[(a,b)=>a<=b,(a,b)=>a<b,(a,b)=>a>b], tests:[["4, 5",[4,5],true],["5, 5",[5,5],false],["2, 0",[2,0],false]] },
+ validAmount: { sig:"function esCantidad(valor) {", options:["valor > 0","Number.isInteger(valor) && valor > 0","Number.isInteger(valor) || valor > 0"], evaluate:[n=>n>0,n=>Number.isInteger(n)&&n>0,n=>Number.isInteger(n)||n>0], tests:[["4",[4],true],["0",[0],false],["-1",[-1],false],["1.5",[1.5],false],['"4"',['4'],false]] }
+};
+const glossary = {
+ "API":"Interfaz acordada para que programas intercambien datos y soliciten operaciones.",
+ "Autenticación":"Verificar quién solicita acceso.",
+ "Autorización":"Decidir qué acciones puede realizar una identidad autenticada.",
+ "Caché":"Almacenamiento temporal que evita volver a buscar un dato.",
+ "Caso límite":"Entrada situada justo en el borde de un comportamiento esperado.",
+ "Certificado TLS":"Documento digital usado por un servicio para acreditar su identidad mediante una cadena de confianza.",
+ "Commit":"Registro de un conjunto de cambios en el historial de Git.",
+ "Contención":"Acciones destinadas a limitar el impacto de un incidente mientras se investiga.",
+ "Copia de seguridad":"Datos guardados para su restauración ante una pérdida o daño.",
+ "DHCP":"Protocolo que asigna parámetros de red, como dirección IP y puerta de enlace.",
+ "DNS":"Sistema que resuelve nombres para facilitar la localización de servicios.",
+ "Dirección IP":"Identificador usado para enviar paquetes a través de redes.",
+ "Evidencia":"Registro u observación que puede respaldar una conclusión luego de ser verificado.",
+ "Git":"Sistema de control de versiones que conserva el historial de cambios.",
+ "Incidente":"Evento que requiere respuesta por su impacto en la operación o la seguridad.",
+ "Integridad":"Cualidad de datos o sistemas que se mantienen correctos y sin cambios indebidos.",
+ "MFA":"Uso de más de un tipo de factor para autenticar una identidad.",
+ "Mínimo privilegio":"Conceder solo los permisos necesarios para cada tarea.",
+ "Operación atómica":"Operación cuyos efectos se aplican por completo o no se aplican.",
+ "Prefijo":"Parte de una dirección IP que identifica la red. Se suele escribir con una barra y la cantidad de bits.",
+ "Prueba de regresión":"Comprobación que detecta si un cambio rompe un comportamiento que funcionaba.",
+ "Puerta de enlace":"Siguiente salto habitual hacia redes que quedan fuera de la red local.",
+ "Rama":"Línea independiente de trabajo en un historial Git.",
+ "Redundancia":"Disponibilidad de recursos alternativos para seguir operando ante una falla.",
+ "Registro de eventos":"Datos que documentan qué pasó, cuándo y en qué sistema.",
+ "Reversión":"Volver a un estado previo conocido cuando un cambio no resulta aceptable.",
+ "Router":"Equipo que reenvía paquetes entre redes diferentes.",
+ "Segmentación":"Separar sistemas en grupos y controlar el tráfico entre ellos.",
+ "Switch":"Equipo que conecta dispositivos en una red local.",
+ "TTL":"Tiempo durante el cual un dato, como una respuesta DNS, puede considerarse vigente en caché.",
+ "Validación":"Comprobar que los datos o el comportamiento respetan el contrato definido."
+};
+
+
+districts.push(
+ ["Observatorio de Redes","Cartografía de paquetes","Subredes, capacidad y diagnóstico","⌁"],
+ ["Archivo Abierto","Historias en los datos","SQL, relaciones y calidad de datos","▤"],
+ ["Estación de Compilación","El camino de una instrucción","Algoritmos, tipos y depuración","⚙"],
+ ["Nube Municipal","Servicios que resisten","Disponibilidad, colas y despliegues","☁"],
+ ["Sala de Respuesta","Horas decisivas","Evidencia, alcance y recuperación","◉"],
+ ["Anillo Metropolitano","La prueba del relevo","Sistemas integrados y evaluación","▦"]
+);
+missions[29].title = "Evaluación de primera guardia";
+missions[29].brief = "La ciudad vuelve a operar. Antes de pasar a los distritos avanzados, resuelve cinco decisiones que combinan redes, código y seguridad defensiva.";
+missions.push(
+{title:"El límite de la subred",type:"subnet",ip:"192.168.24.77",prefix:26,targets:["network","broadcast"],brief:"El observatorio debe documentar la primera y la última dirección del bloque que contiene la estación.",concept:"En IPv4, /26 deja seis bits para el host. Hay 64 direcciones por bloque. La primera identifica la red y la última es broadcast.",hint:"Para /26, los bloques del último octeto empiezan en 0, 64, 128 y 192. Identifica el intervalo que contiene 77.",transfer:["¿La dirección de broadcast se asigna como IP normal a un equipo de esta subred?",["Sí, siempre","No, representa el envío a todos los equipos de la subred","Solo si ya existe un DNS"],1,"La dirección de broadcast se reserva para ese propósito en esta subred."]},
+{title:"Capacidad para el taller",type:"subnet",ip:"10.40.8.146",prefix:28,targets:["first","last","hosts"],brief:"Reserva un bloque para las estaciones del nuevo taller. Calcula su rango usable y cuántos equipos admite.",concept:"En una subred IPv4 convencional /28 hay 16 direcciones. Se descuentan red y broadcast, así que quedan 14 asignables.",hint:"Los bloques avanzan de 16 en 16. El último octeto 146 está entre 144 y 159.",transfer:["¿Este bloque alcanza para 15 estaciones con IP propia?",["Sí, cuenta también broadcast","Sí, siempre que todas compartan IP","No, solo admite 14 direcciones asignables"],2,"El rango usable de esta subred tiene catorce direcciones."]},
+{title:"Los saltos del enlace",type:"logs",brief:"Un paquete no llega al depósito. Marca el salto donde se observó por última vez y la comprobación independiente del enlace inmediatamente posterior.",concept:"Con observaciones en ambos extremos se puede acotar el tramo donde investigar. Una sola ausencia de tráfico no identifica por sí sola la causa.",hint:"La última observación del mismo identificador fue en el router de borde. Luego hay un estado del enlace hacia el depósito.",logs:["09:18 Router central · paquete 714 reenviado","09:18 Router de borde · paquete 714 recibido","09:18 Enlace borde–depósito · sin señal","09:25 Depósito · paquete 212 recibido"],keys:[1,2],transfer:["¿Cuál es el mejor punto inicial de diagnóstico?",["La ruta de otro paquete sin relación","El tramo entre borde y depósito","La pantalla del usuario final"],1,"La última observación y el estado independiente acotan el tramo."]},
+{title:"Ruta de mantenimiento",type:"route",brief:"El enlace directo del centro está en mantenimiento. Lleva el tráfico de monitoreo por el circuito de respaldo hasta la sonda.",concept:"La ruta alternativa debe respetar los enlaces disponibles. Un camino dibujado en el plano no implica que el enlace siga activo.",hint:"Conecta la consola con el nodo de agregación, cruza el respaldo y llega al borde de la sonda.",nodes:["Consola","Agregación","Respaldo","Borde","Sonda","Laboratorio"],edges:[[0,1],[1,2],[2,3],[3,4],[1,5]],path:[0,1,2,3,4],transfer:["¿Qué compararías después de habilitar el respaldo?",["Pérdida, latencia y funcionamiento del servicio","Solo el nombre del enlace","El número de monitores del turno"],0,"El respaldo puede conectar el servicio y aun así introducir retrasos o pérdida."]},
+{title:"Un bloque dentro de otro",type:"subnet",ip:"172.20.11.84",prefix:22,targets:["network","broadcast","hosts"],brief:"El enlace une varias salas. El bloque ocupa más de un valor del tercer octeto. Calcula los límites correctos.",concept:"En /22, seis bits del tercer octeto pertenecen al prefijo. Los bloques avanzan de cuatro en cuatro en ese octeto.",hint:"El tercer octeto 11 está en el bloque 8–11. El cuarto octeto completo pertenece al rango de ese bloque.",transfer:["¿192.168.0.0 es necesario para practicar subneteo?",["Sí, solo funciona con ese rango","No, el método aplica a cualquier dirección IPv4 con un prefijo dado","Sí, pero únicamente los domingos"],1,"El procedimiento depende de la dirección y el prefijo, no de un ejemplo específico."]},
+{title:"Catálogo con existencias",type:"query",dataset:"inventory",query:"inventoryOpen",brief:"El muelle necesita los nombres de los artículos con unidades disponibles. Ordena los resultados por nombre ascendente.",concept:"SELECT elige columnas, WHERE filtra filas y ORDER BY fija el orden del resultado.",hint:"El criterio es unidades estrictamente mayores que cero. La salida solo necesita el nombre.",transfer:["¿Qué parte cambia si quieres mostrar también las unidades?",["SELECT","WHERE","ORDER BY"],0,"SELECT define qué columnas devuelve la consulta."]},
+{title:"Turnos de Redes",type:"query",dataset:"tickets",query:"netQueue",brief:"Muestra el identificador y la prioridad de los tickets abiertos de Redes. Pon primero la prioridad más alta.",concept:"AND exige cumplir ambos filtros. Ordenar de mayor a menor coloca primero los valores numéricos más altos.",hint:"Combina área y estado. Devuelve id y prioridad, con prioridad descendente.",transfer:["¿Qué incluiría un filtro con OR en vez de AND?",["Solo tickets que cumplan las dos condiciones","Tickets que cumplan cualquiera de las dos condiciones","Ningún ticket"],1,"OR acepta una fila que cumpla al menos una de las condiciones."]},
+{title:"Horas de observación",type:"query",dataset:"measurements",query:"slowRequests",brief:"Extrae la hora y la latencia de las mediciones con latencia de al menos 200 ms. Ordénalas cronológicamente.",concept:"«Al menos 200» incluye 200. Una condición con > excluiría ese caso límite.",hint:"Usa latencia >= 200 y orden ascendente por hora.",transfer:["¿Qué registro distingue >= 200 de > 200?",["Una latencia de 199 ms","Una latencia de 201 ms","Una latencia de 200 ms"],2,"El valor exacto del umbral es el único que cambia entre esos operadores."]},
+{title:"Filas que no llegan",type:"config",brief:"El informe debe mostrar todas las sedes y el nombre de su responsable si consta en el directorio. Algunas sedes todavía no tienen responsable.",concept:"LEFT JOIN conserva las filas de la tabla izquierda aun cuando no encuentre una fila asociada a la derecha.",hint:"Las sedes deben quedar en el lado que se conserva siempre. El campo asociado ausente aparecerá como NULL.",fields:[["Tabla izquierda",["Responsables","Sedes"],1],["Tipo de unión",["INNER JOIN","LEFT JOIN"],1],["Sede sin responsable",["Se conserva con responsable NULL","Se descarta"],0]],transfer:["¿Qué clave enlazaría mejor las tablas?",["El color de la sede","Un identificador estable de responsable","El título del informe"],1,"Un identificador estable evita confundir coincidencias por nombre."]},
+{title:"El cero y lo desconocido",type:"query",dataset:"inventory",query:"missingInventory",brief:"Audita los artículos cuyo inventario todavía es desconocido. Devuelve nombre y unidades, ordenados por nombre.",concept:"NULL significa que el dato está ausente o es desconocido. Para buscarlo se usa IS NULL; cero es un valor registrado.",hint:"Selecciona nombre y unidades, filtra con IS NULL y aplica orden alfabético.",transfer:["¿Qué representa un cero en unidades?",["Se sabe que no quedan unidades","Todavía no se conoce el inventario","Siempre significa que se borró el producto"],0,"Cero es un dato conocido. NULL representa otro estado."]},
+{title:"Contar solo los activos",type:"trace",exercise:"count",brief:"Sigue el bucle del panel de operaciones. Anota el valor de total después de cada elemento.",concept:"El acumulador solo cambia cuando se cumple la condición. La iteración recorre todos los elementos aunque algunos no incrementen el contador.",hint:"Empieza con total = 0. Suma uno por cada true y conserva el total con false.",transfer:["¿Qué pasaría con una lista vacía?",["El acumulador quedaría en cero","El bucle produciría un uno","Se repetiría el último estado de otra lista"],0,"Sin elementos, el cuerpo del bucle nunca se ejecuta."]},
+{title:"El índice que faltaba",type:"trace",exercise:"indexes",brief:"Anota qué valor se lee en cada acceso a la lista. Presta atención al índice cero y al último acceso.",concept:"Los arreglos de JavaScript empiezan en índice 0. Un índice que no existe devuelve undefined.",hint:"La lista tiene dos posiciones: 0 y 1. La posición 2 está fuera.",transfer:["¿Cuál es el último índice válido de un arreglo no vacío?",["length","length - 1","1, sin importar el tamaño"],1,"El índice cero desplaza el último índice una posición respecto al tamaño."]},
+{title:"Sumar sin concatenar",type:"trace",exercise:"types",brief:"Predice el resultado de cada expresión y distingue un número del texto que se parece a un número.",concept:"En JavaScript, + con un operando de texto puede concatenar. Number convierte textos numéricos a valores numéricos.",hint:"Escribe comillas en las respuestas que deban ser texto; escribe el número sin comillas en la última.",transfer:["¿Qué control reduce errores al importar cantidades?",["Convertir y validar el tipo antes de calcular","Sumar siempre con texto","Nunca probar el caso cero"],0,"Un dato convertido también debe comprobarse antes de participar en cálculos."]},
+{title:"El cambio llega tarde",type:"logs",brief:"Un panel asíncrono muestra un informe viejo. Dos solicitudes están en vuelo. Marca las dos respuestas que revelan que llegaron fuera del orden de inicio.",concept:"El orden de resolución de solicitudes asíncronas puede diferir del de inicio. Una interfaz puede ignorar respuestas obsoletas.",hint:"La solicitud 2 se inició después. Busca qué respuesta llegó primero y qué respuesta la sobrescribió.",logs:["10:00:01 Inicia solicitud 1 · informe anterior","10:00:02 Inicia solicitud 2 · informe nuevo","10:00:03 Responde solicitud 2 · se muestra informe nuevo","10:00:04 Responde solicitud 1 · se sobrescribe el panel"],keys:[2,3],transfer:["¿Qué regla ayuda a aplicar solo el resultado vigente?",["Preferir siempre el primero que termine","Vincular cada respuesta a la solicitud activa más reciente","Ocultar la interfaz durante todo el turno"],1,"Un identificador de solicitud permite descartar respuestas superadas."]},
+{title:"Devolver sin modificar",type:"trace",exercise:"arrays",brief:"El código crea una lista ajustada para el informe. Escribe los dos arreglos que quedan después de ejecutar map.",concept:"map crea un arreglo nuevo con un resultado por elemento. Este ejemplo conserva el arreglo original.",hint:"El doble de 2 es 4 y el doble de 5 es 10. Usa el formato [a,b].",transfer:["¿Qué devuelve filter cuando no coincide ningún elemento?",["Un arreglo vacío","El valor undefined","El arreglo original completo"],0,"filter produce un arreglo con las coincidencias, que puede estar vacío."]},
+{title:"Una cola que crece",type:"trace",exercise:"queue",brief:"La central procesa hasta tres trabajos por intervalo. Calcula cuántos quedan al final de cada intervalo.",concept:"Una cola crece si llegan más trabajos de los que se pueden procesar. La cantidad pendiente nunca baja de cero.",hint:"Suma las llegadas al pendiente anterior y descuenta hasta tres. No arrastres pendientes negativos.",transfer:["¿Qué indica un crecimiento sostenido de la cola?",["Que llegan más trabajos de los que se completan durante ese periodo","Que el registro DNS siempre es incorrecto","Que sobran servidores necesariamente"],0,"Demanda y capacidad efectiva se comparan a lo largo del tiempo."]},
+{title:"La dependencia se demora",type:"config",brief:"Un servicio consulta un proveedor que a veces tarda demasiado. Cada llamada tiene un presupuesto de tiempo y la operación de lectura se puede repetir sin efectos adicionales.",concept:"Los tiempos de espera y reintentos limitados evitan que una dependencia lenta consuma todos los recursos disponibles.",hint:"Define un límite, evita ráfagas sincronizadas y respeta el presupuesto global.",fields:[["Tiempo por intento",["Sin límite","Acotado dentro del presupuesto"],1],["Reintentos de lectura",["Limitados con espera entre intentos","En bucle inmediato hasta éxito"],0],["Al agotar el presupuesto",["Devolver un estado manejable","Seguir bloqueando indefinidamente"],0]],transfer:["¿Por qué conviene dejar un pequeño margen aleatorio entre reintentos?",["Para evitar que muchos clientes reintenten al mismo tiempo","Para ocultar errores de entrada","Para quitar la necesidad de monitorear"],0,"Desincronizar los reintentos reduce picos y permite recuperarse a la dependencia."]},
+{title:"Volver a pedir sin duplicar",type:"config",brief:"El navegador reenvía la solicitud de crear un ticket cuando no recibe respuesta. El servidor debe reconocer si ya procesó esa misma operación.",concept:"Una clave de idempotencia identifica reintentos de una misma intención. El servidor puede devolver el resultado previo sin repetir sus efectos.",hint:"Conserva la misma clave en el reintento y cambia la clave para operaciones nuevas.",fields:[["Reintento de la misma operación",["Clave nueva cada vez","Misma clave"],1],["Una operación distinta",["Su propia clave","La clave de cualquier ticket anterior"],0],["La operación ya se procesó",["Crear otra copia","Recuperar el resultado registrado"],1]],transfer:["¿Por qué guardar clave y resultado junto con el cambio?",["Para evitar que una caída separe el efecto de su registro","Para hacer que todas las operaciones sean anónimas","Para dejar de validar permisos"],0,"Coordinar el registro y el efecto ayuda a responder de forma coherente tras un fallo."]},
+{title:"El indicador equivocado",type:"logs",brief:"Un tablero dice que todo está bien, pero los ciudadanos no pueden guardar formularios. Identifica dos señales que explican el contraste.",concept:"La salud de un servidor no equivale al éxito de una tarea. Conviene observar tasas y recorridos de usuario.",hint:"Busca dónde se mide una respuesta superficial y dónde falla una operación completa.",logs:["/health superficial · 200 y proceso activo","Prueba de guardado · error al confirmar la transacción","Oficina 3 · lámpara apagada","DNS · tiempo medio estable"],keys:[0,1],transfer:["¿Qué indicador refleja mejor el objetivo del servicio?",["Porcentaje de formularios guardados correctamente","Número de archivos del repositorio","Tamaño de la pantalla de monitoreo"],0,"El indicador debe reflejar una operación que importa a quien usa el servicio."]},
+{title:"Cambio sin sobresaltos",type:"order",brief:"Una tabla necesita una columna nueva que las versiones viejas todavía desconocen. Ordena una transición que permita coexistir temporalmente.",concept:"Un cambio compatible separa la expansión del esquema y su uso de los retiros posteriores. Así puede convivir el software viejo y nuevo.",hint:"Introduce primero una columna compatible. Completa los datos y valida antes del retiro definitivo del camino antiguo.",steps:["Añadir la columna de forma compatible","Desplegar software que admite el formato antiguo y el nuevo","Completar y verificar los datos nuevos","Retirar el formato antiguo después de comprobar el uso"],transfer:["¿Cuándo conviene retirar el campo antiguo?",["Cuando todas las versiones activas ya funcionan sin él","Antes de añadir el nuevo","Mientras los clientes viejos todavía lo necesitan"],0,"Retirar un campo antes de tiempo puede interrumpir a los clientes que aún lo esperan."]},
+{title:"Una hora, dos relojes",type:"logs",brief:"Todos los eventos anotados están ya convertidos a UTC. Selecciona la autenticación anómala y el cambio que le siguió en la misma cuenta.",concept:"Los relojes sincronizados y una zona de referencia compartida facilitan reconstruir la secuencia de hechos.",hint:"Busca cuenta guardia-8 en el mismo intervalo UTC. Los eventos de otras cuentas no explican este cambio.",logs:["12:40:10Z guardia-8 · autenticación desde estación fuera de inventario","12:40:12Z guardia-1 · lectura de tablero","12:40:31Z guardia-8 · cambio de permiso","13:20:14Z guardia-8 · cierre de sesión normal en entorno de pruebas"],keys:[0,2],transfer:["¿Qué conservas además de la hora convertida?",["Solo el minuto","La marca original y su zona de referencia","El número de la silla del operador"],1,"La marca original preserva el contexto y permite revisar cómo se normalizó."]},
+{title:"Cadena de custodia",type:"order",brief:"El equipo local autorizó conservar una copia de registros para investigar el incidente. Ordena una recogida verificable.",concept:"La documentación y una comprobación de integridad permiten detectar alteraciones durante el manejo de una evidencia.",hint:"Registra el origen, calcula la huella de la copia, guárdala con controles y trabaja sobre una copia de análisis.",steps:["Registrar origen, hora, responsable y alcance autorizado","Crear la copia y calcular su huella de integridad","Guardar la evidencia en un repositorio con acceso controlado","Analizar una copia de trabajo y documentar su uso"],transfer:["¿Qué indica una huella que no coincide con la registrada?",["Una diferencia que debe investigarse","Quién causó el incidente con certeza","Que ya no hacen falta las evidencias"],0,"Una diferencia de huella demuestra que el contenido comparado no coincide, sin atribuir por sí sola quién lo cambió."]},
+{title:"Prioridad de restauración",type:"config",brief:"El equipo determinó que citación es el servicio prioritario. Puede perder hasta 30 minutos de cambios y necesita volver antes de dos horas.",concept:"RPO expresa cuántos datos se tolera perder medidos en tiempo. RTO expresa cuánto tiempo puede permanecer interrumpido el servicio.",hint:"Asocia la pérdida tolerada con RPO y la demora de recuperación con RTO.",fields:[["RPO máximo",["Dos horas","30 minutos"],1],["RTO máximo",["Dos horas","30 minutos"],0],["Primer servicio a recuperar",["Citación","Tablón interno de anuncios"],0]],transfer:["¿Qué incumbencia tiene una copia de hace 45 minutos si el RPO es de 30?",["Cumple automáticamente","Puede exceder la pérdida tolerada y requiere buscar datos más recientes","Define por sí sola el tiempo de recuperación"],1,"La antigüedad del último punto recuperable es mayor que la pérdida acordada."]},
+{title:"Actualizar con inventario",type:"config",brief:"El equipo dispone de una corrección validada para una biblioteca instalada en varias aplicaciones. Debe priorizar los servicios comprometidos por el alcance y verificar el efecto.",concept:"Un inventario de componentes ayuda a ubicar sistemas afectados. La prioridad combina exposición, criticidad e información disponible.",hint:"Localiza versiones, prioriza por impacto y exposición y verifica después del cambio.",fields:[["Localizar instalaciones",["Cruzar inventario y versión usada","Elegir aplicaciones por su icono"],0],["Priorizar atención",["Por exposición y criticidad","Por orden alfabético"],0],["Confirmar corrección",["Verificar versión, funcionamiento y monitoreo","Cerrar al descargar la actualización"],0]],transfer:["¿Qué deja trazable una excepción temporal a la actualización?",["Un alcance, control compensatorio, responsable y fecha de revisión","Solo una conversación informal sin fecha","Cambiar el nombre del servidor"],0,"Una excepción documentada permite revisar el riesgo y asegurar que no quede indefinida."]},
+{title:"Permisos por recurso",type:"config",brief:"Una revisión detectó que un analista podía modificar tickets ajenos. Ajusta los controles para que la regla aplique aunque el cliente envíe una solicitud distinta.",concept:"La autorización debe comprobarse del lado del servidor para cada operación y recurso protegido.",hint:"Combina identidad, permiso y pertenencia al recurso. Comprueba también el resultado al intentar acceder a un recurso ajeno.",fields:[["Lugar de la decisión",["Servidor","Solo interfaz"],0],["Regla de modificación",["Sesión válida sin más controles","Permiso sobre el ticket concreto"],1],["Prueba adicional",["Acceso legítimo y acceso ajeno denegado","Solo carga de la pantalla inicial"],0]],transfer:["¿Ocultar el botón de edición basta para imponer la regla?",["Sí, en todos los clientes","No, la solicitud todavía necesita autorización en el servidor","Sí, si el botón está gris"],1,"La interfaz orienta a la persona, y el servidor decide si permite la acción."]},
+{title:"El informe del tráfico",type:"query",dataset:"measurements",query:"failedRequests",brief:"En la revisión final, obtén hora y latencia de las mediciones que devolvieron un error de servidor. Ordena de mayor a menor latencia.",concept:"El código HTTP clasifica el resultado y la latencia muestra el coste temporal. Son señales complementarias.",hint:"En esta muestra, el rango 500–599 se identifica con estado >= 500.",transfer:["¿Un 404 pertenece al mismo grupo que un 503?",["Sí, ambos son 5xx","No, 404 es 4xx y 503 es 5xx","Sí, porque ambos provienen de bases de datos"],1,"Las familias HTTP distinguen tipos de respuesta aunque ambas describan un problema para esa solicitud."]},
+{title:"Capacidad del anillo",type:"subnet",ip:"10.88.15.229",prefix:27,targets:["network","first","last","hosts"],brief:"Antes de conectar nuevos terminales, calcula los límites y la capacidad del segmento de contingencia.",concept:"Un prefijo /27 reserva cinco bits para host. Los bloques del último octeto avanzan de 32 en 32 y tienen 30 direcciones usables.",hint:"229 está en el bloque que comienza en 224. Identifica red, primera y última IP usable; no incluyas broadcast.",transfer:["¿Con qué comprobación contrastarías el cálculo antes de asignar IP?",["Ver el inventario y comprobar que la asignación no coincide con otra","Comparar el nombre de los teclados","Usar la IP de broadcast si no se ve ocupada"],0,"Un rango correcto sigue necesitando coordinación para evitar direcciones duplicadas."]},
+{title:"Alarma con estado",type:"trace",exercise:"threshold",brief:"El monitor declara alerta a partir de dos fallos consecutivos. Sigue el contador y escribe el estado mostrado tras cada prueba.",concept:"El contador se reinicia con un éxito. Dos fallos dispersos no equivalen a dos fallos consecutivos.",hint:"Con cada 'falla' suma uno. Con cada 'ok' vuelve a cero. La alerta aparece al llegar a dos.",transfer:["¿Qué ventaja tiene exigir dos fallos seguidos en este ejemplo?",["Reduce alarmas ante fallos aislados, con un posible retraso en la detección","Hace que el servicio sea inmune a fallos","Elimina la necesidad de registrar los resultados"],0,"Los umbrales equilibran rapidez, ruido y el tipo de fallo que quieres detectar."]},
+{title:"Comité de recuperación",type:"order",brief:"La ruta principal está caída, el software tiene una corrección lista y los permisos de varias cuentas se revisaron. Secuencia el regreso del servicio.",concept:"Un retorno seguro combina conectividad, integridad del software, permisos y observación después de habilitar tráfico.",hint:"Primero verifica el camino, después la corrección y los permisos. Abre gradualmente antes de declarar cierre.",steps:["Probar el enlace alternativo y la conectividad de servicio","Validar la corrección y los permisos en el entorno aislado","Habilitar tráfico piloto y observar indicadores","Ampliar el servicio y documentar el cierre"],transfer:["¿Qué harías si se supera el umbral durante el piloto?",["Seguir ampliando sin revisar","Aplicar el plan de reversión y registrar la evidencia","Desactivar todas las alarmas"],1,"El piloto permite responder a desviaciones antes de que afecten a toda la ciudad."]},
+{title:"Evaluación metropolitana",type:"exam",brief:"El relevo ha llegado. Resuelve seis decisiones que combinan lo aprendido en la segunda campaña.",concept:"Un sistema recuperado debe ser accesible por la ruta correcta, cumplir su contrato y conservar controles verificables.",hint:"Lleva cada caso al concepto central: límites de red, NULL, acumuladores, recuperación y autorización.",fields:[["¿Cuántas IP de host tiene una subred IPv4 convencional /28?",["16","14","32"],1],["¿Cómo identificas valores desconocidos en SQL?",["= 0","= NULL","IS NULL"],2],["¿Qué hace un acumulador inicializado en cero si no hay iteraciones?",["Conserva cero","Se convierte en un arreglo","Recibe el último valor de otra función"],0],["¿Qué expresa el RPO?",["Pérdida tolerada de datos medida en tiempo","Latencia media de los usuarios","Número de servidores de respaldo"],0],["¿Dónde debe autorizarse un cambio de recurso?",["En el servidor que lo ejecuta","Solo en el menú","En el documento de publicidad"],0],["¿Qué confirma que el servicio sirve a la ciudad?",["Los equipos encienden","Una petición representativa funciona y las métricas cumplen","El gráfico de red se dibuja"],1]],transfer:["¿Qué dejas al siguiente turno?",["Solo la palabra «resuelto»","Los umbrales, pruebas, decisiones y problemas que siguen abiertos","El historial borrado para evitar ruido"],1,"Un relevo claro permite comprobar qué se restauró y cómo responder si vuelve a fallar."]}
+);
+
+const subnetLabels = {network:"Dirección de red",broadcast:"Dirección de broadcast",first:"Primera IP asignable",last:"Última IP asignable",hosts:"Cantidad de IP asignables"};
+function subnetResult(ip,prefix) {
+  const number = ip.split(".").reduce((value,octet)=>value*256+Number(octet),0);
+  const size = 2**(32-prefix), first=Math.floor(number/size)*size, last=first+size-1;
+  const format = raw => [24,16,8,0].map(shift=>(raw>>>shift)&255).join(".");
+  return {network:format(first),broadcast:format(last),first:format(first+1),last:format(last-1),hosts:String(size-2)};
+}
+const tables = {
+  inventory:{columns:["nombre","unidades"],rows:[["Adaptador",5],["Cable",0],["Estación",null],["Monitor",2],["Sensor",12],["Teclado",null]]},
+  tickets:{columns:["id","area","estado","prioridad"],rows:[[104,"Redes","abierto",2],[109,"Datos","abierto",5],[112,"Redes","cerrado",4],[118,"Redes","abierto",5],[122,"Redes","abierto",3],[128,"Datos","cerrado",1]]},
+  measurements:{columns:["hora","estado","latencia"],rows:[["08:30",200,152],["08:32",503,451],["08:35",404,82],["08:40",200,200],["08:42",500,283],["08:50",200,231]]}
+};
+const useColumns = names => names.split(", ");
+const filters = {
+  all:["sin filtro",()=>true],
+  positive:["unidades > 0",row=>row.unidades!==null&&row.unidades>0],
+  nonnegative:["unidades >= 0",row=>row.unidades!==null&&row.unidades>=0],
+  zero:["unidades = 0",row=>row.unidades===0],
+  missing:["unidades IS NULL",row=>row.unidades===null],
+  netOpen:["area = 'Redes' AND estado = 'abierto'",row=>row.area==="Redes"&&row.estado==="abierto"],
+  netOrOpen:["area = 'Redes' OR estado = 'abierto'",row=>row.area==="Redes"||row.estado==="abierto"],
+  netOnly:["area = 'Redes'",row=>row.area==="Redes"],
+  latency200:["latencia >= 200",row=>row.latencia>=200],
+  latencyOver:["latencia > 200",row=>row.latencia>200],
+  serverError:["estado >= 500",row=>row.estado>=500],
+  allErrors:["estado >= 400",row=>row.estado>=400]
+};
+const queries = {
+  inventoryOpen:{fields:[["nombre, unidades","nombre","unidades"],["all","positive","nonnegative"],["nombre DESC","nombre ASC",""]],answers:[1,1,1]},
+  netQueue:{fields:[["id, area","id, prioridad","prioridad"],["netOrOpen","netOnly","netOpen"],["prioridad ASC","prioridad DESC","id ASC"]],answers:[1,2,1]},
+  slowRequests:{fields:[["hora, latencia","latencia","hora, estado"],["latency200","latencyOver","all"],["latencia DESC","hora ASC",""]],answers:[0,0,1]},
+  missingInventory:{fields:[["nombre","unidades","nombre, unidades"],["zero","missing","all"],["nombre ASC","","nombre DESC"]],answers:[2,1,0]},
+  failedRequests:{fields:[["hora, estado","hora, latencia","estado, latencia"],["allErrors","serverError","latency200"],["latencia ASC","hora ASC","latencia DESC"]],answers:[1,1,2]}
+};
+function runQuery(m, choices) {
+  const table=m.table||tables[m.dataset], q=m.querySpec||queries[m.query];
+  const activeFilters=m.filterMap||filters;
+  const [selection,filter,order]=q.fields.map((options,i)=>options[choices[i]]);
+  const columns=useColumns(selection);
+  const [column,direction]=order.split(" ");
+  const matched=table.rows.map(values=>Object.fromEntries(values.map((v,j)=>[table.columns[j],v]))).filter(activeFilters[filter][1]);
+  if(order) matched.sort((a,b)=>{
+    const av=a[column],bv=b[column];
+    const orderValue=typeof av==="number"&&typeof bv==="number"?av-bv:String(av).localeCompare(String(bv),"es");
+    return direction==="DESC"?-orderValue:orderValue;
+  });
+  return {columns,rows:matched.map(row=>columns.map(name=>row[name])),
+    sql:"SELECT "+selection+"\nFROM "+m.dataset+(filter==="all"?"":"\nWHERE "+activeFilters[filter][0])+(order?"\nORDER BY "+order:"")+";"};
+}
+const traces = {
+ count:{code:"let total = 0;\nfor (const activo of [true, false, true, true]) {\n  if (activo) total += 1;\n  // Anota total en este punto\n}",labels:["Tras true","Tras false","Tras el tercer elemento","Tras el cuarto elemento"],style:"Escribe enteros.",evaluate:()=>{let total=0;return [true,false,true,true].map(code=>total+=Number(code));}},
+ indexes:{code:'const barrios = ["norte", "sur"];\nbarrios[0];\nbarrios[1];\nbarrios[2];',labels:["barrios[0]","barrios[1]","barrios[2]"],style:'Usa comillas dobles para el texto y escribe undefined si no existe.',evaluate:()=>{const items=["norte","sur"];return [items[0],items[1],items[2]];}},
+ types:{code:'"3" + 2;\n"3" + "2";\nNumber("3") + 2;',labels:['"3" + 2','"3" + "2"','Number("3") + 2'],style:"Distingue el texto entre comillas dobles de los números sin comillas.",evaluate:()=>["3"+2,"3"+"2",Number("3")+2]},
+ arrays:{code:"const base = [2, 5];\nconst ajustado = base.map(n => n * 2);\n// Revisa base y ajustado",labels:["base","ajustado"],style:"Escribe los arreglos en formato [número,número].",evaluate:()=>{const base=[2,5];return [base,base.map(n=>n*2)];}},
+ queue:{code:"let pendientes = 0;\nfor (const llegan of [5, 1, 4, 0]) {\n  pendientes = Math.max(0, pendientes + llegan - 3);\n  // Anota pendientes después de procesar\n}",labels:["Llegan 5","Llega 1","Llegan 4","Llegan 0"],style:"Escribe los enteros en orden.",evaluate:()=>{let pending=0;return [5,1,4,0].map(n=>pending=Math.max(0,pending+n-3));}},
+ threshold:{code:'let fallos = 0;\nfor (const estado of ["falla", "ok", "falla", "falla"]) {\n  fallos = estado === "falla" ? fallos + 1 : 0;\n  const panel = fallos >= 2 ? "alerta" : "normal";\n  // Anota panel\n}',labels:["Primera falla","Resultado ok","Tercer resultado","Cuarto resultado"],style:'Escribe el estado con comillas dobles, por ejemplo "normal".',evaluate:()=>{let count=0;return ["falla","ok","falla","falla"].map(state=>{count=state==="falla"?count+1:0;return count>=2?"alerta":"normal";});}}
+};
+const traceExpected = value => value===undefined?"undefined":JSON.stringify(value);
+function traceMatches(raw, expected) {
+  if(expected===undefined)return raw.trim()==="undefined";
+  try { return JSON.stringify(JSON.parse(raw))===JSON.stringify(expected); }
+  catch { return false; }
+}
+Object.assign(glossary,{
+ "CIDR":"Notación de dirección IP y longitud de prefijo, como 192.168.0.0/24.",
+ "Broadcast":"Dirección usada convencionalmente para llegar a todos los equipos de una subred IPv4.",
+ "SQL":"Lenguaje para consultar y manipular datos en sistemas de bases de datos relacionales.",
+ "NULL":"Marcador que representa un dato ausente o desconocido.",
+ "Idempotencia":"Propiedad de una operación cuyo efecto previsto no se repite al aplicar la misma intención varias veces.",
+ "RPO":"Límite de pérdida de datos tolerada, expresado como tiempo hacia atrás.",
+ "RTO":"Límite de tiempo objetivo para recuperar un servicio interrumpido.",
+ "Cadena de custodia":"Registro que permite seguir el origen, la transferencia y la preservación de una evidencia.",
+ "Prueba sintética":"Comprobación automatizada que simula una tarea del usuario para medir el servicio.",
+ "Despliegue gradual":"Introducción progresiva de una versión a grupos o porcentajes de tráfico controlados.",
+ "Unidad de trabajo":"Tarea que un consumidor toma de una cola y procesa.",
+ "Acumulador":"Variable que conserva y actualiza un resultado parcial durante un recorrido.",
+ "Ruta de contingencia":"Camino disponible para continuar el servicio cuando falla el enlace habitual."
+});
+const guide = [
+ ["Leer una dirección IPv4","En /26 quedan 6 bits de host. El tamaño del bloque es 2⁶ = 64. Para 192.168.24.77, el bloque es 64–127.","Escribe red, broadcast y direcciones usables en el laboratorio. La primera y la última del bloque se reservan en estos ejercicios."],
+ ["Diagnosticar por capas","Comprueba el enlace, luego la IP, la ruta, el nombre y finalmente la acción de usuario. Una interfaz con enlace activo aún puede tener una IP incorrecta.","Compara el acceso por dirección y por nombre para distinguir conectividad de resolución."],
+ ["Leer una consulta SQL","SELECT decide columnas, FROM el origen, WHERE las filas y ORDER BY el orden. NULL se busca con IS NULL.","Ejecuta una consulta y revisa la tabla devuelta antes de verificar la misión."],
+ ["Seguir la ejecución","Dibuja una columna para el valor inicial y otra para cada iteración. Conserva el tipo: 32 y el texto «32» producen comportamientos distintos.","Introduce el resultado de cada paso. En el trazador, las comillas dobles indican texto."],
+ ["Verificar un cambio","Prueba un caso normal, un caso límite y un caso que deba fallar. Una prueba útil expresa qué se espera observar.","En una función de capacidad, comprueba el límite exacto y una unidad por debajo."],
+ ["Responder a incidentes","Correlaciona identidad, tiempo y acción. Registra los hechos confirmados y lo que aún es una hipótesis. Contén el impacto según el procedimiento.","Compara evidencias de dos fuentes antes de declarar una causa."],
+ ["Recuperación y continuidad","RPO es el tiempo de datos que puedes perder. RTO es el tiempo objetivo para restaurar el servicio.","Restaura una copia en un entorno aislado y verifica funciones críticas antes de reactivar el servicio."],
+ ["Diseñar para reintentos","Distingue los fallos temporales de los permanentes. Acota tiempos y evita repetir efectos cuando una solicitud se procesa más de una vez.","Revisa qué pasa si el servidor completó la operación, pero la respuesta se perdió."],
+ ["Proteger datos y permisos","Concede permisos por necesidad y evalúa cada acción sobre el recurso concreto. Conserva los datos durante el plazo necesario para su propósito.","Valida que un acceso permitido funcione y que otro equivalente para una cuenta sin permiso quede bloqueado."]
+];
+
+function drawDistrictCity(canvas) {
+  const ctx=canvas?.getContext?.("2d");
+  if(!ctx)return;
+  const w=canvas.width,h=canvas.height;
+  let seed=2209;
+  const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
+  const box=(x,y,width,height,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,width,height);};
+  const poly=(points,color)=>{
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  };
+  const sky=ctx.createLinearGradient(0,0,0,h);
+  [[0,"#10182f"],[.55,"#283959"],[.78,"#43536a"],[1,"#111a2e"]].forEach(([p,c])=>sky.addColorStop(p,c));
+  box(0,0,w,h,sky);
+  const glow=ctx.createRadialGradient(340,71,5,340,71,92);
+  glow.addColorStop(0,"#fbb98b4d");glow.addColorStop(1,"#fbb98b00");
+  box(247,0,185,164,glow);
+  poly([[333,48],[349,48],[349,51],[355,51],[355,57],[359,57],[359,72],[356,72],[356,78],[351,78],[351,82],[333,82],[333,79],[327,79],[327,74],[323,74],[323,57],[327,57],[327,51],[333,51]],"#f5b78b");
+  for(let i=0;i<56;i++){
+    const x=random(w),y=random(118);
+    if(Math.hypot(x-341,y-65)>23)box(x,y,i%9===0?2:1,1,i%4===0?"#bbccd6":"#6c809b");
+  }
+  for(let i=0;i<8;i++){
+    const x=15+random(w-45),y=72+random(65);
+    box(x,y,13+random(31),1,"#8292ae45");
+  }
+  poly([[0,148],[38,124],[54,135],[75,107],[116,149],[147,133],[187,155],[238,131],[265,153],[306,121],[334,141],[375,110],[414,135],[443,115],[w,139],[w,h],[0,h]],"#26334d");
+  const skyline=(bottom,shade,lit,base,spread)=>{
+    for(let x=-13;x<w;){
+      const bw=13+random(26),tower=base+random(spread),y=bottom-tower;
+      box(x,y,bw,tower,shade);
+      box(x+2,y-3,bw-4,3,shade);
+      box(x+bw-4,y+4,3,tower-4,"#08132362");
+      if(random(5)===0){box(x+Math.floor(bw/2),y-14,1,12,shade);box(x+Math.floor(bw/2),y-14,1,2,"#ffb184");}
+      for(let wy=y+6;wy<bottom-3;wy+=7)for(let wx=x+4;wx<x+bw-4;wx+=6)if(random(3)!==0)box(wx,wy,2,3,lit[random(lit.length)]);
+      x+=bw+2+random(5);
+    }
+  };
+  skyline(186,"#22314a",["#3f5972","#6c7d8e","#ad9b93"],24,65);
+  skyline(221,"#15263b",["#3b6778","#6bd9c5","#d68b76","#476677"],36,86);
+  box(0,210,w,3,"#526376");box(0,213,w,7,"#0d1c2c");
+  for(let x=14;x<w;x+=41){box(x,220,3,24,"#101c2f");box(x-2,221,7,2,"#3b5368");}
+  for(let x=9;x<w;x+=15)box(x,211,7,1,"#acd6d0");
+  skyline(258,"#0c1a2b",["#2d4c60","#4ca896","#576882","#c98269"],15,46);
+  box(0,h-9,w,9,"#0a1727");
+  for(let i=0;i<12;i++)box(random(w),h-7+random(5),3+random(9),1,"#354c63");
+  for(const [x,y] of [[124,111],[231,131],[288,96],[411,148]]){
+    box(x-1,y,3,1,"#6ddfc4");box(x,y-1,1,3,"#b2f8db");
+  }
+}
+function drawDistrictRoom(canvas, options) {
+  const ctx=canvas?.getContext?.("2d");
+  if(!ctx)return;
+  const tint={basic:"#567692",mint:"#51cba9",gold:"#e9ae63",violet:"#ab87ea",sky:"#77bbec",white:"#b2d6e7",amber:"#ffd298",silver:"#8c9da8",aqua:"#579b92",wood:"#8b5946",carbon:"#4e5966"};
+  const themes={slate:["#263b52","#192b40"],grid:["#244c57","#1b3445"],moss:["#375344","#213b35"],coral:["#683f54","#3d3043"],stars:["#343968","#212546"]};
+  const [wall,shadow]=themes[options.wall.style]||themes.slate;
+  const tone=slot=>tint[options[slot].style]||tint.basic;
+  const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
+  const poly=(points,color)=>{
+    ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+    ctx.fillStyle=color;ctx.fill();
+  };
+  box(0,0,480,224,wall);
+  poly([[0,0],[51,29],[51,164],[0,200]],shadow);
+  poly([[480,0],[429,29],[429,164],[480,200]],shadow);
+  poly([[51,164],[429,164],[480,200],[480,252],[0,252],[0,200]],"#253346");
+  poly([[0,229],[73,188],[405,188],[480,230],[480,252],[0,252]],"#263b4f");
+  for(const y of [183,202,225,250])box(0,y,480,1,"#182637");
+  for(let x=20;x<480;x+=41)poly([[x,251],[x+2,251],[240+(x-240)*.51,164],[239+(x-240)*.51,164]],"#192838");
+  if(options.wall.style==="grid"){
+    for(let i=55;i<429;i+=13)box(i,22,1,140,"#53778359");
+    for(let i=25;i<165;i+=13)box(51,i,378,1,"#53778359");
+  }
+  if(options.wall.style==="stars")for(let i=0;i<40;i++)box(52+(i*113)%375,24+(i*i*15)%130,1,1,"#c2bfea");
+  if(options.wall.style==="coral"||options.wall.style==="moss"){
+    for(let y=39;y<153;y+=12)box(51,y,378,1,"#c6b4bc30");
+  }
+  const lamp=tone("light");
+  const glow=ctx.createRadialGradient(103,98,6,103,98,122);glow.addColorStop(0,lamp+"45");glow.addColorStop(1,lamp+"00");
+  box(0,0,290,225,glow);
+  box(222,28,172,92,"#122436");box(227,33,162,81,"#151d34");box(232,38,152,72,"#303f60");
+  const fade=ctx.createLinearGradient(0,37,0,110);
+  fade.addColorStop(0,"#253452");fade.addColorStop(1,"#705468");
+  box(232,38,152,72,fade);
+  for(let x=233;x<384;x+=9){const bh=13+(x*7)%25;box(x,110-bh,6,bh,"#192a47");if(x%4)box(x+2,114-bh,1,2,"#dfa886");}
+  box(305,34,4,79,"#5c7788");box(229,74,159,3,"#5c7788");
+  box(222,28,172,4,"#89a1ad");box(220,115,176,4,"#96a2ac");
+  box(68,51,68,30,"#193046");box(69,51,65,2,"#8badb4");box(72,55,60,22,"#457879");
+  for(let i=0;i<7;i++){box(77+(i*7),59+((i*5)%11),5,1,"#b0d9d2");box(77+(i*7),70,5,1,"#86b2a8");}
+  const desktop=tone("desk");
+  poly([[110,147],[315,147],[339,177],[84,177]],desktop);
+  box(84,177,255,5,"#132232");box(84,174,255,3,"#a1a5a38c");
+  box(94,181,9,47,"#101f2f");box(319,181,9,47,"#101f2f");box(96,181,3,44,desktop);box(321,181,3,44,desktop);
+  box(186,119,4,27,"#132433");box(182,145,17,3,"#17283a");
+  const monitor=(x,y,width,height,color)=>{
+    box(x,y,width,height,"#10202e");box(x+2,y+2,width-4,height-4,"#1b3547");box(x+3,y+3,width-6,1,color);
+    for(let i=0;i<5;i++)box(x+7,y+8+i*4,10+(i*7)%(width-14),1,i%2?"#406474":color);
+    box(x+width-5,y+height-3,2,1,color);
+  };
+  const screen=options.screen.id;
+  monitor(151,95,screen==="screen-wide"||screen==="screen-atlas"?85:73,39,tone("screen"));
+  if(screen==="screen-pair")monitor(111,106,37,27,tone("screen"));
+  if(screen==="screen-atlas")box(164,132,56,2,"#82d8ec");
+  box(248,127,57,30,"#112332");box(251,130,50,23,"#263747");box(252,130,48,1,tone("laptop"));
+  for(let i=0;i<4;i++)box(256,135+i*4,23+(i*11)%15,1,tone("laptop"));
+  poly([[247,156],[305,156],[312,163],[240,163]],tone("laptop"));
+  box(252,157,45,2,"#182335");box(273,160,8,1,"#566f7f");
+  box(310,137,18,28,"#132738");box(312,139,14,24,"#2f4551");box(315,144,8,2,tone("parts"));box(315,150,8,1,tone("parts"));box(314,156,2,2,tone("parts"));
+  const toolColors=["#d8c889","#7cdbb3","#8bbce7","#d8976a","#b4a5e5"];
+  const toolIndex=kit.filter(item=>item.slot==="tools").findIndex(item=>item.id===options.tools.id);
+  box(122,151,20,11,toolColors[toolIndex]||toolColors[0]);box(123,152,17,1,"#d8e0d8");box(126,155,11,1,"#263d4a");
+  box(102,137,6,15,"#122535");box(98,149,15,3,"#192c3c");box(102,115,3,23,"#3c5769");box(100,114,19,3,"#3c5769");
+  poly([[114,113],[127,113],[132,124],[110,124]],lamp);box(111,124,20,2,"#f5e2c6");
+  const chair=tone("chair");
+  box(171,172,31,25,"#18273a");box(174,174,25,22,chair);box(174,197,27,6,"#162739");box(185,201,5,18,"#112131");box(176,218,23,3,"#172536");
+  const person=tone("outfit");
+  ctx.fillStyle="#0c1b2d72";ctx.fillRect(345,221,68,6);
+  box(369,155,23,25,"#e4ab86");box(366,158,4,12,"#e4ab86");box(391,158,4,12,"#e4ab86");
+  box(368,152,25,7,"#283249");box(366,157,6,6,"#283249");box(389,157,6,6,"#283249");
+  box(373,163,2,3,"#202c3a");box(385,163,2,3,"#202c3a");box(377,171,8,1,"#905f5e");
+  box(374,177,15,8,"#b87f68");box(362,182,38,26,person);box(357,185,7,16,person);box(399,185,6,16,person);
+  box(357,198,7,5,"#e4ab86");box(399,198,6,5,"#e4ab86");box(365,206,13,15,"#182739");box(384,206,13,15,"#182739");
+  box(363,219,15,4,"#101d2d");box(383,219,16,4,"#101d2d");
+  const accessory=options.accessory.id;
+  if(accessory==="accessory-headset"){box(367,151,26,2,"#83d7dc");box(364,155,5,13,"#83d7dc");box(391,155,5,13,"#83d7dc");}
+  else if(accessory==="accessory-glasses"){box(371,163,20,2,"#91daca");box(372,165,5,1,"#26364a");box(384,165,5,1,"#26364a");}
+  else if(accessory==="accessory-cap"){box(366,149,27,9,"#67adbb");box(380,154,18,3,"#81d6d7");}
+  else {box(384,186,6,5,accessory==="accessory-emblem"?"#ffd279":"#c4e2dd");}
+}
+function createInfiniteMission(seed, level) {
+  const band=Math.min(4,Math.floor((level-1)/5));
+  const districtNames=["Barrio de Enlace","Archivo nocturno","Torre de señales","Núcleo de servicio","Puesto de guardia","Estación de paso"];
+  const missionFamily=((level-1)%6+(seed%6))%6;
+  let state=(seed^Math.imul(level>>>0,2654435761)^Math.floor(level/4294967296))>>>0;
+  const rand = n => {
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    return Math.floor(state/4294967296*n);
+  };
+  const shuffle = items => {
+    const result=items.slice();
+    for(let i=result.length-1;i>0;i--) {
+      const pick=rand(i+1);
+      [result[i],result[pick]]=[result[pick],result[i]];
+    }
+    return result;
+  };
+  const district=districtNames[missionFamily];
+  const build=(settings,question,right,wrong,explanation)=>{
+    const answers=shuffle([right,...wrong]);
+    return {...settings,district,transfer:[question,answers,answers.indexOf(right),explanation]};
+  };
+
+  if(missionFamily===0) {
+    const prefix=(band>=3?[22,23,25,26,27,28,29,30]:[25,26,27,28,29])[rand(band>=3?8:5)];
+    const ip=`10.${rand(254)+1}.${rand(254)+1}.${rand(253)+1}`;
+    const targets=band>=2?["network","broadcast","first","last","hosts"]:band===1?["network","broadcast","hosts"]:["network","broadcast"];
+    const expected=subnetResult(ip,prefix);
+    return build({title:"Una subred para la guardia",type:"subnet",ip,prefix,targets,
+      brief:"El equipo necesita desplegar terminales. Deduce los límites del segmento que contiene la dirección indicada.",
+      concept:`El prefijo deja ${32-prefix} bits para host. Este bloque empieza en ${expected.network} y termina en ${expected.broadcast}.`,
+      hint:`Cada bloque tiene ${2**(32-prefix)} direcciones. La dirección de red está en el múltiplo de ese tamaño inmediatamente inferior o igual a la IP interpretada como número.`},
+    "¿Cuántas IP de host tiene este segmento convencional?",expected.hosts,
+    [String(Number(expected.hosts)+2),String(Number(expected.hosts)+1)],"Se descuentan las dos direcciones de red y broadcast.");
+  }
+
+  if(missionFamily===1) {
+    const limit=2+rand(5), len=3+band;
+    const arrivals=Array.from({length:len},()=>rand(limit+4));
+    const values=[];
+    let pending=0;
+    for(const n of arrivals) { pending=Math.max(0,pending+n-limit); values.push(pending); }
+    const lab={code:`let pendientes = 0;\nfor (const llegan of [${arrivals.join(", ")}]) {\n  pendientes = Math.max(0, pendientes + llegan - ${limit});\n  // Anota pendientes al final del intervalo\n}`,
+      labels:arrivals.map((n,i)=>`Intervalo ${i+1} · llegan ${n}`),style:"Escribe un entero en cada casilla.",evaluate:()=>values.slice()};
+    const end=values.at(-1), wrong=[String(end+1),String(end+2)];
+    return build({title:"Oleada de trabajos",type:"trace",lab,
+      brief:`El consumidor puede procesar hasta ${limit} trabajos por intervalo. Sigue la cola para detectar si quedará trabajo pendiente.`,
+      concept:`La secuencia de pendientes es ${values.join(", ")}. El trabajo restante se arrastra al siguiente intervalo.`,
+      hint:"En cada intervalo, suma lo que llega a los pendientes, resta la capacidad y usa cero si el resultado es negativo."},
+    "¿Cuántos trabajos faltan al terminar el último intervalo?",String(end),wrong,
+    "El último estado del acumulador representa la cantidad que todavía debe procesarse.");
+  }
+
+  if(missionFamily===2) {
+    const threshold=160+rand(25)*10, sizes=[-20,0,10,30,60,-10,100].slice(0,4+Math.min(band,3));
+    const values=shuffle(sizes);
+    const subsetSize=values.filter(delta=>delta>=0).length;
+    const table={columns:["ticket","latencia","zona"],rows:values.map((delta,i)=>[100+i,threshold+delta,["Este","Norte","Oeste"][rand(3)]])};
+    const filterMap={
+      all:["sin filtro",()=>true],
+      enough:[`latencia >= ${threshold}`,r=>r.latencia>=threshold],
+      over:[`latencia > ${threshold}`,r=>r.latencia>threshold]
+    };
+    const querySpec={fields:[shuffle(["ticket, latencia","ticket, zona","latencia"]),shuffle(["all","enough","over"]),shuffle(["latencia ASC","latencia DESC","ticket ASC"])]};
+    querySpec.answers=["ticket, latencia","enough","latencia DESC"].map((v,i)=>querySpec.fields[i].indexOf(v));
+    return build({title:"Solicitudes lentas",type:"query",dataset:"guardia",table,filterMap,querySpec,
+      brief:`Devuelve ticket y latencia de las solicitudes que alcanzaron ${threshold} ms o más. Lista primero las más lentas.`,
+      concept:`La comparación >= conserva la fila que coincide exactamente con ${threshold} ms. La consulta correcta devuelve ${subsetSize} filas.`,
+      hint:"La proyección define las columnas. Después aplica el umbral con igualdad incluida y ordena la latencia de mayor a menor."},
+    "¿Cuántas solicitudes del lote coinciden con el umbral inclusivo?",String(subsetSize),
+    [String(subsetSize-1),String(subsetSize+1)],"La fila exactamente en el umbral se incluye con >=.");
+  }
+
+  if(missionFamily===3) {
+    const target=180+rand(750), minute=10+rand(40), points=2+(band>=2?1:0);
+    const event=(n,message)=>`20:${String(minute+n).padStart(2,"0")} · ${message}`;
+    const correct=[
+      event(0,`Sensor norte · trabajo ${target} en cola`),
+      event(1,`Procesador de guardia · trabajo ${target} superó el tiempo de espera`)
+    ];
+    if(points===3)correct.push(event(2,`Cliente municipal · trabajo ${target} visto como incompleto`));
+    const distractors=[
+      event(1,`Sensor oeste · trabajo ${target+1} en cola`),
+      event(0,`Procesador auxiliar · trabajo ${target-1} completado`),
+      event(2,`Cliente municipal · trabajo ${target+2} completado`),
+      event(3,`Procesador de guardia · trabajo ${target+3} superó el tiempo de espera`)
+    ].slice(0,2+Math.min(band,2));
+    const logs=shuffle([...correct,...distractors]);
+    return build({title:"Una transacción perdida",type:"logs",logs,keys:correct.map(log=>logs.indexOf(log)),
+      brief:`Sigue el trabajo ${target} entre varios servicios. Marca ${points} eventos del mismo trabajo que muestran la secuencia de fallo.`,
+      concept:"La correlación debe usar el identificador exacto y el estado observado en cada sistema. La cercanía en el tiempo no basta.",
+      hint:`Sigue el identificador ${target}. Hay trabajos parecidos y otros fallos en el mismo minuto.`},
+    "¿En qué servicio se registró que el trabajo superó su tiempo de espera?", "En el procesador de guardia",
+    ["En el sensor que lo encoló","En el cliente que lo consultó"],"El cliente observó el efecto. El evento del procesador registró el tiempo agotado.");
+  }
+
+  if(missionFamily===4) {
+    const resource=["inventario","tablero de citas","catálogo técnico","panel de monitoreo"][rand(4)];
+    const team=["brigada azul","equipo de guardia","grupo de soporte","brigada central"][rand(4)];
+    const makeField=(name,right,wrong)=>{
+      const options=shuffle([right,...wrong.slice(0,band>=2?2:1)]);
+      return [name,options,options.indexOf(right)];
+    };
+    const fields=[
+      makeField("Visitante","Sin acceso",["Lectura","Edición"]),
+      makeField("Analista de guardia","Solo lectura",["Edición","Administración"]),
+      makeField(team,"Edición",["Sin acceso","Administración"])
+    ];
+    if(band>=1)fields.push(makeField("Cuenta con autorización vencida","Sin acceso",["Edición temporal","Solo lectura"]));
+    if(band>=3)fields.push(makeField("Lugar de la verificación","Servidor, por recurso",["Solo en el menú","En la documentación"]));
+    return build({title:"La puerta de cada rol",type:"config",fields,
+      brief:`Protege ${resource}. Solo ${team} edita; analistas consultan, visitantes y permisos vencidos se deniegan.`,
+      concept:"Los roles describen necesidades concretas. Un permiso vencido o un recurso fuera de alcance debe evaluarse antes de efectuar el cambio.",
+      hint:"Asigna el mínimo acceso que permita hacer el trabajo y verifica la regla en el servidor."},
+    "¿Qué prueba detecta que un permiso de edición se concedió de más?","Probar una edición con el rol de solo lectura y confirmar que se deniega",
+    ["Cambiar el nombre del rol","Ver que el catálogo aparece con el rol correcto"],"Un caso denegado comprueba que la política cierra el acceso indebido.");
+  }
+
+  const station=["Norte","Mercado","Terminal","Dársena","Parque","Estación"][rand(6)];
+  const main=["Distribución","Agregador","Núcleo","Repetidor"][rand(4)];
+  const branch=["Impresora","Sala de pruebas","Almacén","Visitantes"][rand(4)];
+  const short=band===0;
+  const nodes=short?[station,main,branch,"Sonda de servicio","Oficina"]:[station,main,"Puente de respaldo","Borde","Sonda de servicio",branch];
+  const edges=short?[[0,1],[1,2],[1,3],[1,4]]:[[0,1],[1,2],[2,3],[3,4],[rand(3)+1,5]];
+  const path=short?[0,1,3]:[0,1,2,3,4];
+  return build({title:"Conecta la última estación",type:"route",nodes,edges,path,
+    brief:`La estación ${station} debe enviar diagnósticos a la sonda. Traza el camino usando solo los enlaces activos del mapa.`,
+    concept:"El camino completo se construye con saltos adyacentes hasta el destino. Una rama alternativa sin salida no llega a la sonda.",
+    hint:`Arranca en ${station}, sigue ${main} y evita el ramal de ${branch}.`},
+  "¿Qué comprueba mejor la recuperación después de conectar la ruta?","Que la sonda recibe una prueba originada en la estación",
+  ["Que los nodos tienen nombres diferentes","Que el mapa contiene enlaces"],"La prueba de extremo a extremo confirma que el camino realmente presta el servicio.");
+}
+
+const departments = [
+ ["wall","Pared"],["light","Iluminación"],["desk","Escritorio"],["chair","Silla"],["laptop","Laptop"],
+ ["screen","Pantalla"],["parts","Componentes"],["tools","Herramienta"],["outfit","Ropa"],["accessory","Accesorio"],["skill","Habilidad"]
+];
+const kit = [
+ ["wall-base","wall","Pizarra nocturna",0,0,"▤","Pared oscura con marcas de planificación.","slate"],
+ ["wall-grid","wall","Cuadrícula de redes",120,2,"▦","Fondo con retícula inspirada en mapas de red.","grid"],
+ ["wall-moss","wall","Verde de guardia",260,8,"▧","Una pared verde para los turnos tranquilos.","moss"],
+ ["wall-coral","wall","Estudio coral",490,18,"▩","Tonos cálidos para resaltar tu estación.","coral"],
+ ["wall-observatory","wall","Observatorio",850,32,"✦","Pared azul profundo con puntos de luz.","stars"],
+ ["light-base","light","Lámpara de mesa",0,0,"✱","Ilumina la superficie de trabajo.","white"],
+ ["light-amber","light","Luz ámbar",100,1,"☀","Bañador cálido.","amber"],
+ ["light-mint","light","Neón menta",200,5,"✦","Luz verde de laboratorio.","mint"],
+ ["light-violet","light","Tira violeta",390,14,"✺","Color violeta para tu puesto.","violet"],
+ ["light-sky","light","Franja polar",710,27,"✧","Luz fría azul para turnos de madrugada.","sky"],
+ ["desk-base","desk","Mesa de guardia",0,0,"▰","El escritorio con el que empieza todo el equipo.","basic"],
+ ["desk-wood","desk","Mesa de nogal",150,3,"▰","Superficie de madera oscura.","wood"],
+ ["desk-carbon","desk","Estación de carbono",310,10,"▰","Acabado mate de perfil bajo.","carbon"],
+ ["desk-mod","desk","Escritorio modular",570,20,"▰","Superficie clara dividida en estaciones.","silver"],
+ ["desk-aurora","desk","Mesa Aurora",960,36,"▰","Encimera iluminada de la Sala Aurora.","aqua"],
+ ["chair-base","chair","Silla de turno",0,0,"🪑","Asiento básico.","basic"],
+ ["chair-mesh","chair","Silla de malla",115,2,"🪑","Respaldo ventilado.","mint"],
+ ["chair-field","chair","Silla de campo",190,6,"🪑","Asiento para sesiones de laboratorio.","gold"],
+ ["chair-orbit","chair","Silla Órbita",460,17,"🪑","Respaldo alto en violeta.","violet"],
+ ["chair-command","chair","Silla de mando",780,28,"🪑","Asiento blanco de estación avanzada.","sky"],
+ ["laptop-base","laptop","Portátil municipal",0,0,"💻","Equipo de inicio para las primeras misiones.","basic"],
+ ["laptop-trail","laptop","Sendero 13",180,3,"💻","Portátil compacto de cartografía.","mint"],
+ ["laptop-byte","laptop","Bytebook",310,8,"💻","Carcasa ámbar y terminal de desarrollo.","gold"],
+ ["laptop-audit","laptop","Estación Audit",575,19,"💻","Terminal violeta del equipo de respuesta.","violet"],
+ ["laptop-404","laptop","Edición 404",1000,35,"💻","Portátil de la guardia metropolitana.","sky"],
+ ["screen-base","screen","Monitor de oficina",0,0,"▣","Un panel para visualizar registros.","basic"],
+ ["screen-wide","screen","Panel Panorama",130,3,"▣","Monitor ultrapanorámico.","gold"],
+ ["screen-pair","screen","Estación doble",260,8,"▣","Dos pantallas para comparar resultados.","mint"],
+ ["screen-scope","screen","Panel Espectro",495,16,"▣","Panel curvo de trazas.","violet"],
+ ["screen-atlas","screen","Muro Atlas",840,31,"▣","Mapa de situación en pantalla grande.","sky"],
+ ["parts-base","parts","Módulo de arranque",0,0,"▥","Configuración base de memoria y almacenamiento.","basic"],
+ ["parts-ram","parts","Memoria doble",105,2,"▥","Kit de memoria para la estación de pruebas.","mint"],
+ ["parts-ssd","parts","SSD Centinela",190,5,"▥","Unidad de estado sólido para el puesto.","gold"],
+ ["parts-dock","parts","Base multipuerto",360,13,"▥","Módulo de conexiones del escritorio.","violet"],
+ ["parts-rack","parts","Rack Niebla",760,29,"▥","Equipo modular para la guardia avanzada.","sky"],
+ ["tools-base","tools","Libreta de diagnóstico",0,0,"📓","Anota síntoma, alcance, hipótesis y una prueba que pueda refutarla.",""],
+ ["tools-network","tools","Kit de enlaces",110,2,"🔌","Ficha rápida: revisa enlace, IP, puerta de enlace, nombre y operación de usuario en ese orden.",""],
+ ["tools-sql","tools","Consola de consultas",195,6,"🗃️","Ficha rápida: indica columnas, elige un filtro y comprueba el resultado con un caso en el umbral.",""],
+ ["tools-audit","tools","Maletín de evidencias",350,12,"🧰","Ficha rápida: registra origen, hora y responsable, preserva la copia y analiza una copia de trabajo.",""],
+ ["tools-rescue","tools","Caja de recuperación",545,20,"📦","Ficha rápida: identifica el punto recuperable, restaura en aislamiento y verifica antes de reabrir.",""],
+ ["outfit-base","outfit","Chaqueta municipal",0,0,"🧥","Uniforme de la primera guardia.","basic"],
+ ["outfit-blue","outfit","Sudadera de redes",90,1,"👕","Prenda verde para el distrito de enlaces.","mint"],
+ ["outfit-dev","outfit","Chaqueta del taller",180,5,"🧥","Chaqueta ámbar de compilación.","gold"],
+ ["outfit-response","outfit","Abrigo de respuesta",340,12,"🥼","Abrigo violeta de la Sala de Respuesta.","violet"],
+ ["outfit-night","outfit","Uniforme de guardia",640,24,"🧥","Prenda azul de la guardia avanzada.","sky"],
+ ["accessory-base","accessory","Gafete municipal",0,0,"🔖","Identificación del equipo.",""],
+ ["accessory-headset","accessory","Auriculares de turno",85,1,"🎧","Para atender las llamadas de guardia.",""],
+ ["accessory-glasses","accessory","Gafas de lectura",150,4,"👓","Accesorio para tu avatar.",""],
+ ["accessory-cap","accessory","Gorra del puerto",240,8,"🧢","Gorra del equipo de inventario.",""],
+ ["accessory-emblem","accessory","Pin metropolitano",560,21,"⚜","Emblema para turnos avanzados.",""],
+ ["skill-base","skill","Hipótesis verificable",0,0,"✎","Define una explicación provisional y busca una prueba que pueda contradecirla.",""],
+ ["skill-network","skill","Mapa mental IP",150,3,"⌁","Para IPv4 convencional, eleva dos a la cantidad de bits de host y reserva dos direcciones.",""],
+ ["skill-qa","skill","Ojo para los límites",230,7,"⌘","Prueba justo por debajo, en el límite y justo por encima de un umbral.",""],
+ ["skill-response","skill","Reloj de incidentes",375,13,"⬡","Normaliza las marcas temporales y correlaciona tiempo, identidad y acción antes de atribuir un incidente.",""],
+ ["skill-data","skill","Lectura de datos",490,18,"▤","Separa valores ausentes, cero y cadenas vacías. Comprueba el efecto en filtros y conteos.",""]
+].map(([id,slot,name,price,level,icon,description,style])=>({id,slot,name,price,level,icon,description,style}));
+const briefings = {
+ "Redes":[["Aísla el síntoma","Prueba la IP y el nombre del mismo servicio. Si una comprobación funciona y la otra falla, ya tienes una pista sobre qué revisar primero.", "El nombre cruzado"],["Usa datos del extremo a extremo","Una luz de enlace solo confirma un tramo. Prueba una acción real a través de toda la ruta.","Ruta de mantenimiento"],["Los rangos se calculan","Para /28, un bloque convencional tiene 16 direcciones. Averigua en qué intervalo cae el último octeto antes de asignar IP.","Capacidad para el taller"]],
+ "Desarrollo":[["Prueba el borde","En una regla de capacidad, prueba justo en el límite y una unidad por debajo. El caso exacto suele distinguir < de <=.","Un turno duplicado"],["Lee el cambio antes de integrarlo","Un commit debe explicar el propósito. Revisa el resultado de las pruebas y el comportamiento esperado antes de aprobar el cambio.","Una revisión antes de integrar"],["Controla respuestas tardías","Si dos solicitudes pueden terminar en distinto orden, identifica cuál sigue vigente antes de actualizar la pantalla.","El cambio llega tarde"]],
+ "Datos":[["NULL no es cero","Un valor desconocido y un inventario agotado requieren filtros distintos. Asegúrate de que la tabla incluya ejemplos de ambos.","El cero y lo desconocido"],["Comprueba qué filas conservas","Con LEFT JOIN, la tabla de la izquierda permanece aunque no encuentre pareja. Pon a la izquierda la entidad que quieras conservar.","Filas que no llegan"],["Haz explícito el orden","Si tu usuario necesita ver primero los casos prioritarios, indícalo en ORDER BY. Que un ejemplo salga en cierto orden no lo convierte en un contrato.","Turnos de Redes"]],
+ "Ciberseguridad":[["Verifica por otro canal","Si un mensaje pide una clave con urgencia, confirma la solicitud con un contacto de tu directorio. El remitente del propio mensaje no sirve para corroborar su identidad.","Aviso con urgencia"],["El botón no decide el permiso","Ocultar editar ayuda a orientar al usuario. El servidor debe comprobar el derecho sobre el recurso concreto.","Permisos por recurso"],["Correlaciona antes de atribuir","Una cuenta y un horario en común son el inicio de una hipótesis. Conserva los registros y busca una segunda fuente que confirme el alcance.","Separar señal y ruido"]],
+ "Operaciones":[["Recuperación verificable","Restaura una copia de prueba en un entorno separado y comprueba funciones importantes antes de abrir el servicio recuperado.","Copia que sí vuelve"],["Mide una acción real","Un chequeo que devuelve 200 puede coexistir con errores al guardar formularios. Mide una tarea representativa.","El indicador equivocado"],["Una intención, un efecto","Los reintentos de la misma operación deben compartir una clave de idempotencia. Las operaciones distintas necesitan claves distintas.","Volver a pedir sin duplicar"]],
+ "IA":[["Verifica las salidas con ejemplos","Define de antemano qué respuesta sería correcta y prueba casos normales, extraños y vacíos. Una frase convincente puede contener errores.","Guardia del filtro"],["Cuida los datos que compartes","Antes de enviar texto a una herramienta de IA, retira credenciales, identificadores y otros datos que la tarea no necesita.","Datos que sí hacen falta"],["Pide revisión en decisiones importantes","Usa un resultado de IA como borrador. Contrástalo con fuentes autorizadas y deja que una persona revise el resultado cuando el impacto sea importante.","Evaluación metropolitana"]]
+};
+
+const launchDistrito404 = function distrito404() {
+  "use strict";
+  const key = "distrito404-progreso-v1";
+  const perDistrict = 5;
+  const labels = {route:"Mapa de red",config:"Configuración",logs:"Análisis de evidencias",order:"Procedimiento",code:"Pruebas de código",exam:"Evaluación",subnet:"Cálculo de subred",query:"Consulta de datos",trace:"Trazado de código"};
+  const host = document.querySelector("#app");
+  const notice = document.querySelector("#announce");
+  const cleanProfile = () => ({version:1, completed:{}, last:0});
+  const validIndex = n => Number.isInteger(n) && n >= 0 && n < missions.length;
+  const completedCount = p => Object.keys(p.completed).length;
+  const districtOf = i => Math.floor(i / perDistrict);
+  const isOpen = (p,i) => districtOf(i) === 0 ||
+    Array.from({length:perDistrict},(_,j)=>(districtOf(i)-1)*perDistrict+j).every(j => p.completed[j]);
+  const firstOpen = p => missions.findIndex((_,i)=>isOpen(p,i) && !p.completed[i]);
+  function validateProfile(input) {
+    if (!input || input.version !== 1 || !input.completed || Array.isArray(input.completed)
+      || typeof input.completed !== "object" || !validIndex(input.last)) return null;
+    const entries = Object.entries(input.completed);
+    if (entries.some(([i,stars])=>String(Number(i))!==i || !validIndex(Number(i))
+      || !Number.isInteger(stars) || stars<1 || stars>3)) return null;
+    const normalized = {version:1,completed:Object.fromEntries(entries),last:input.last};
+    if (entries.some(([i])=>!isOpen(normalized,Number(i)))) return null;
+    return normalized;
+  }
+
+  let profile = cleanProfile();
+  try { profile = validateProfile(JSON.parse(localStorage.getItem(key))) || profile; } catch {}
+  let persisted = true;
+  function storeProfile() {
+    try { localStorage.setItem(key,JSON.stringify(profile)); persisted = true; }
+    catch { persisted = false; }
+  }
+
+  const fresh = (i, mission = missions[i]) => {
+    const order = mission.steps?.map((_,j)=>j) || [];
+    if (order.length) {
+      const offset = (i % (order.length - 1)) + 1;
+      order.push(...order.splice(0,offset));
+    }
+    return {phase:"apply", choices:{}, marked:[], order, route:mission.path ? [mission.path[0]] : [],
+      code:null, results:null, transfer:null, entries:{}, preview:null, hints:new Set(), misses:0, feedback:null, stars:0};
+  };
+  const attempts = {campaign:new Map(),practice:new Map()};
+  let view = "campaign";
+  const firstPending = firstOpen(profile);
+  let index = profile.completed[profile.last] && firstPending >= 0 ? firstPending : isOpen(profile,profile.last) ? profile.last : 0;
+  let practiceIndex = 0;
+  let game;
+
+  const infiniteKey=key+"-infinito";
+  const newSeed=()=>Math.floor(Math.random()*4294967295)+1;
+  const newPatrol=()=>({seed:newSeed(),wave:1,health:3,score:0,streak:0,peak:0,awaiting:false,stars:0,lastReward:0,roundHinted:false,roundMisses:0});
+  let patrol=newPatrol();
+  let records={wave:0,score:0,streak:0};
+  let patrolGame=null;
+  let patrolMission=null;
+
+  function validPatrol(saved) {
+    const natural=value=>Number.isSafeInteger(value)&&value>=0;
+    if(!saved||!saved.run||!saved.records)return false;
+    const {run,records:best}=saved;
+    return natural(run.seed)&&run.seed>0&&run.seed<=4294967295&&natural(run.wave)&&run.wave>0
+      &&natural(run.health)&&run.health<=3&&natural(run.score)&&natural(run.streak)&&typeof run.awaiting==="boolean"
+      &&typeof run.roundHinted==="boolean"&&natural(run.roundMisses)
+      &&neutralReward(run.stars,run.lastReward)&&(!run.awaiting||(run.health>0&&run.stars>0))
+      &&[best.wave,best.score,best.streak].every(natural);
+  }
+  function neutralReward(stars,reward) {
+    return Number.isInteger(stars)&&stars>=0&&stars<=3&&Number.isSafeInteger(reward)&&reward>=0;
+  }
+  try {
+    const saved=JSON.parse(localStorage.getItem(infiniteKey));
+    if(validPatrol(saved)) ({run:patrol,records}=saved);
+  } catch {}
+  function savePatrol() {
+    try { localStorage.setItem(infiniteKey,JSON.stringify({run:patrol,records})); } catch {}
+  }
+  function loadPatrol() {
+    if(!patrolMission)patrolMission=createInfiniteMission(patrol.seed,patrol.wave);
+    if(!patrolGame) {
+      patrolGame=fresh(0,patrolMission);
+      if(patrol.roundHinted)patrolGame.hints.add("persisted");
+      patrolGame.misses=patrol.roundMisses;
+      savePatrol();
+      if(patrol.awaiting) {
+        patrolGame.phase="done";
+        patrolGame.stars=patrol.stars;
+      } else if(patrol.health===0) {
+        patrolGame.phase="failed";
+        archivePatrol();
+      }
+    }
+    game=patrolGame;
+  }
+
+  const workshopKey=key+"-taller";
+  const itemById=new Map(kit.map(item=>[item.id,item]));
+  const defaults=Object.fromEntries(departments.map(([slot])=>[slot,kit.find(item=>item.slot===slot&&!item.price).id]));
+  const blankWorkshop=()=>({name:"Agente 404",owned:[],equipped:{...defaults},runs:[]});
+  let workshop=blankWorkshop(), shelf="laptop", topic="Todas", roomMessage="";
+  function sanitizeWorkshop(input) {
+    const clean=blankWorkshop();
+    if(!input||typeof input!=="object")return clean;
+    if(typeof input.name==="string"&&input.name.trim())clean.name=input.name.trim().slice(0,25);
+    if(Array.isArray(input.owned))clean.owned=[...new Set(input.owned.filter(id=>itemById.get(id)?.price>0))];
+    for(const [slot] of departments) {
+      const id=input.equipped?.[slot];
+      if(itemById.get(id)?.slot===slot&&(clean.owned.includes(id)||defaults[slot]===id))clean.equipped[slot]=id;
+    }
+    if(Array.isArray(input.runs)) {
+      const valid=run=>run&&[run.seed,run.score,run.waves,run.streak].every(n=>Number.isSafeInteger(n)&&n>=0);
+      clean.runs=input.runs.filter(valid).sort((a,b)=>b.score-a.score||b.waves-a.waves).slice(0,12);
+    }
+    return clean;
+  }
+  try { workshop=sanitizeWorkshop(JSON.parse(localStorage.getItem(workshopKey))); } catch {}
+  function saveWorkshop() {
+    try { localStorage.setItem(workshopKey,JSON.stringify(workshop)); return true; } catch { return false; }
+  }
+  function economy() {
+    const wins=Object.values(profile.completed), stars=wins.reduce((sum,n)=>sum+n,0);
+    const earned=25*wins.length+15*stars+20*records.wave;
+    const xp=40*wins.length+20*stars+18*records.wave;
+    const spent=workshop.owned.reduce((sum,id)=>sum+itemById.get(id).price,0);
+    return {earned,spent,credits:Math.max(0,earned-spent),xp,level:1+Math.floor(xp/100)};
+  }
+  function archivePatrol() {
+    if(patrol.score<=0||workshop.runs.some(run=>run.seed===patrol.seed))return;
+    workshop.runs.push({seed:patrol.seed,score:patrol.score,waves:patrol.awaiting?patrol.wave:patrol.wave-1,streak:patrol.peak??patrol.streak});
+    workshop=sanitizeWorkshop(workshop);
+    saveWorkshop();
+  }
+  const owned=id=>itemById.get(id)?.price===0||workshop.owned.includes(id);
+  const equippedItem=slot=>itemById.get(workshop.equipped[slot]);
+  function acquire(id,buy) {
+    const item=itemById.get(id);
+    if(!item)return false;
+    if(buy) {
+      const balance=economy();
+      if(owned(id)||balance.level<item.level||balance.credits<item.price)return false;
+      workshop.owned.push(id);
+    } else if(!owned(id))return false;
+    workshop.equipped[item.slot]=id;
+    const kept=saveWorkshop();
+    roomMessage=`${buy?"Compraste y equipaste":"Equipaste"} ${item.name}.${kept?"":" El navegador no pudo guardar el cambio."}`;
+    return true;
+  }
+function roomVisual() {
+    const markers=departments.filter(([slot])=>slot!=="skill").map(([slot,label])=>{
+      const part=equippedItem(slot);
+      return `<button class="decor" type="button" data-shelf="${slot}" data-tint="${part.style}" title="${text(part.name)}" aria-label="${text(label+": "+part.name)}"><span aria-hidden="true">${part.icon}</span><small>${text(part.name)}</small></button>`;
+    }).join("");
+    return `<div class="room-shelf"><canvas class="room-image" id="room-art" width="480" height="252" role="img" aria-label="Ilustración del taller con tu equipo y personaje"></canvas>
+      <div class="room-controls" aria-label="Equipo representado en el taller">${markers}</div></div>`;
+}
+  function renderWorkshop() {
+    const balance=economy(), category=departments.find(([slot])=>slot===shelf)[1];
+    host.innerHTML=`<section class="panel content-panel workshop"><div class="shop-intro"><div><p class="kicker">Base personal</p>
+      <h2>Taller de ${text(workshop.name)}</h2><p class="sub">Completa misiones para equipar y decorar tu estación de guardia.</p></div>
+      <div class="credit-wallet"><strong>${balance.credits} CR</strong><span>Nivel ${balance.level} · ${balance.xp%100}/100 XP al siguiente</span></div></div>
+      ${roomVisual()}
+      <form class="alias-form" id="alias-form"><label for="call-sign">Nombre de tu personaje</label>
+      <div><input id="call-sign" name="alias" type="text" maxlength="25" value="${text(workshop.name)}" autocomplete="off" required><button type="submit" class="btn quiet">Guardar</button></div></form>
+      <div class="equipped-cards"><article><h3>${text(equippedItem("tools").name)}</h3><p>${text(equippedItem("tools").description)}</p></article>
+      <article><h3>${text(equippedItem("skill").name)}</h3><p>${text(equippedItem("skill").description)}</p></article></div>
+      <div class="shop-head"><h3 id="shop-title" tabindex="-1">Tienda · ${text(category)}</h3><p class="sub">Los créditos se ganan jugando. Las compras se guardan y no alteran las reglas de los retos.</p></div>
+      <div class="shop-shelves" aria-label="Categorías de la tienda">${departments.map(([slot,name])=>`<button type="button" class="choice" data-shelf="${slot}" ${pressed(slot===shelf)}>${text(name)}</button>`).join("")}</div>
+      <p id="room-message" role="status">${text(roomMessage)}</p>
+      <div class="item-grid">${kit.filter(item=>item.slot===shelf).map(item=>{
+        const have=owned(item.id), active=workshop.equipped[item.slot]===item.id;
+        const available=balance.level>=item.level&&balance.credits>=item.price;
+        const button=active?'<span class="item-state">Equipado</span>':have?`<button type="button" class="btn" data-equip="${item.id}">Equipar</button>`:
+          `<button type="button" class="btn primary" data-buy="${item.id}" ${available?"":"disabled"}>Comprar · ${item.price} CR</button>`;
+        return `<article><span class="item-icon" aria-hidden="true">${item.icon}</span><h3>${text(item.name)}</h3><p class="sub">${text(item.description)}</p>
+          <div class="item-footer"><span class="item-state">${item.level&&!have?`Nivel ${item.level}`:""}</span>${button}</div></article>`;
+      }).join("")}</div>
+      <details class="patrol-help"><summary>Cómo se ganan los créditos</summary><p class="sub">Recibes 25 CR por completar una misión por primera vez y 15 CR por cada estrella nueva. Superar tu récord de rondas en Turno infinito suma 20 CR por ronda de avance. Practicar no afecta al saldo.</p></details></section>`;
+    drawDistrictRoom(host.querySelector("#room-art"),Object.fromEntries(departments.map(([slot])=>[slot,equippedItem(slot)])));
+  }
+  function rankBoard() {
+    const rows=workshop.runs.map((run,i)=>[i+1,run.score,run.waves,run.streak]);
+    host.innerHTML=`<section class="panel content-panel"><p class="kicker">Récords de este navegador</p><h2>Clasificación personal</h2>
+      <div class="stats-grid"><article><strong class="big">${records.score}</strong>Mejor puntuación</article>
+      <article><strong class="big">${records.wave}</strong>Récord de rondas</article><article><strong class="big">${economy().level}</strong>Nivel de ${text(workshop.name)}</article></div>
+      <p class="sub">${Object.keys(profile.completed).length} misiones de campaña completadas. Se registran hasta doce turnos terminados con puntos.</p>
+      ${rows.length?gridHtml(["Puesto","Puntos","Rondas","Mejor racha"],rows,"Tus mejores turnos"):
+      '<p class="message">Todavía no hay turnos terminados en la tabla. Juega una ronda y termina el turno para registrar la marca.</p>'}
+      <div class="actions">${action("Jugar Turno infinito","go-endless","primary")}</div></section>`;
+  }
+  function boardBriefs() {
+    const day=Math.floor(Date.now()/86400000);
+    const selected=Object.entries(briefings).filter(([name])=>topic==="Todas"||topic===name);
+    const articles=selected.flatMap(([name,entries],i)=>{
+      const picks=topic==="Todas"?[entries[(day+i)%entries.length]]:entries;
+      return picks.map(([title,body,lab])=>{
+        const mission=missions.findIndex(m=>m.title===lab);
+        return `<article><span class="badge">${text(name)}</span><h3>${text(title)}</h3><p>${text(body)}</p>
+        ${mission>=0?`<button type="button" class="btn quiet" data-brief-practice="${mission}">Practicar el concepto</button>`:""}</article>`;
+      });
+    }).join("");
+    host.innerHTML=`<section class="panel content-panel"><p class="kicker">Breves del equipo técnico</p><h2>Tablón tecnológico</h2>
+      <p class="sub">Consejos preparados para jugar sin conexión. La selección principal cambia cada día.</p>
+      <div class="shop-shelves">${["Todas",...Object.keys(briefings)].map(name=>`<button type="button" class="choice" data-topic="${text(name)}" ${pressed(topic===name)}>${text(name)}</button>`).join("")}</div>
+      <div class="gloss briefing-grid">${articles}</div></section>`;
+  }
+  function workshopClick(data) {
+    if(view==="workshop"&&data.shelf&&departments.some(([slot])=>slot===data.shelf)) {
+      shelf=data.shelf;
+      roomMessage="";
+      renderWorkshop();
+      host.querySelector("#shop-title")?.focus();
+      return true;
+    }
+    if(view==="workshop"&&(data.buy||data.equip)) {
+      acquire(data.buy||data.equip,Boolean(data.buy));
+      renderWorkshop();
+      host.querySelector("#shop-title")?.focus({preventScroll:true});
+      return true;
+    }
+    if(view==="briefs"&&data.topic&&(data.topic==="Todas"||Object.hasOwn(briefings,data.topic))) {
+      topic=data.topic;
+      boardBriefs();
+      return true;
+    }
+    if(view==="briefs"&&data.briefPractice!==undefined) {
+      view="practice";
+      selectMission(Number(data.briefPractice));
+      showView();
+      focusMission();
+      return true;
+    }
+    return false;
+  }
+
+  function currentMission(i) {
+    return view==="endless"?patrolMission:missions[i];
+  }
+  function playing() {
+    return view==="campaign"||view==="practice"||view==="endless";
+  }
+  function showPatrol() {
+    loadPatrol();
+    const m=patrolMission;
+    const tier=patrol.wave<=5?"Aprendiz":patrol.wave<=15?"Operador":patrol.wave<=25?"Especialista":"Veterano";
+    const hearts="♥".repeat(patrol.health)+"♡".repeat(3-patrol.health);
+    host.innerHTML=`<section class="panel content-panel patrol" aria-labelledby="mission-title">
+      <div class="patrol-banner"><div><p class="kicker">Turno infinito · ${text(m.district)}</p>
+      <h2>Ronda ${patrol.wave}</h2><p class="sub">${tier} · ${labels[m.type]}</p></div>
+      <div class="patrol-hearts"><strong aria-hidden="true">${hearts}</strong><span>Integridad ${patrol.health} de 3</span></div></div>
+      <div class="stats-grid patrol-stats"><article><strong class="big">${patrol.score}</strong>Puntos</article>
+      <article><strong class="big">${patrol.streak}</strong>Racha perfecta</article>
+      <article><strong class="big">${records.wave}</strong>Récord de rondas</article></div>
+      <div class="work-head"><h2 id="mission-title" tabindex="-1">${text(m.title)}</h2><p>${text(m.brief)}</p></div>
+      <div class="workspace" id="workspace"></div>
+      <details class="patrol-help"><summary>Reglas y récords</summary>
+        <p class="sub">Cada ronda combina un laboratorio y un cierre. Una respuesta incorrecta cuesta un corazón. Las pistas conservan los corazones, pero interrumpen la racha perfecta. Cada cinco rondas completadas recuperas un corazón si te falta alguno. El turno se guarda automáticamente, sin límite de tiempo.</p>
+        <p class="sub">Mejor puntuación: ${records.score} · Mejor racha: ${records.streak}</p>
+        <div class="actions">${action("Reiniciar turno","reset-patrol","quiet")}</div>
+      </details></section>`;
+    showWorkspace();
+  }
+  function patrolMilestone() {
+    const until=5-(patrol.wave%5);
+    if(patrol.wave%5===0)return "Estación de reparación alcanzada. Recuperaste un corazón si tenías menos de tres.";
+    return "Próxima estación de reparación en "+until+" "+(until===1?"ronda.":"rondas.");
+  }
+  function finishPatrolRound() {
+    patrol.streak=game.stars===3?patrol.streak+1:0;
+    patrol.peak=Math.max(patrol.peak??0,patrol.streak);
+    patrol.stars=game.stars;
+    patrol.lastReward=40+20*game.stars+10*Math.min(patrol.streak,20);
+    patrol.score=Math.min(Number.MAX_SAFE_INTEGER,patrol.score+patrol.lastReward);
+    patrol.awaiting=true;
+    if(patrol.wave%5===0)patrol.health=Math.min(3,patrol.health+1);
+    game.creditReward=20*Math.max(0,patrol.wave-records.wave);
+    records.wave=Math.max(records.wave,patrol.wave);
+    records.score=Math.max(records.score,patrol.score);
+    records.streak=Math.max(records.streak,patrol.streak);
+    savePatrol();
+  }
+  function loseIntegrity() {
+    patrol.health=Math.max(0,patrol.health-1);
+    patrol.roundMisses++;
+    patrol.streak=0;
+    if(patrol.health===0) {
+      game.phase="failed";
+      archivePatrol();
+    }
+    savePatrol();
+    const hearts=host.querySelector(".patrol-hearts");
+    if(hearts) {
+      hearts.innerHTML=`<strong aria-hidden="true">${"♥".repeat(patrol.health)+"♡".repeat(3-patrol.health)}</strong><span>Integridad ${patrol.health} de 3</span>`;
+      hearts.classList.remove("hit");
+      void hearts.offsetWidth;
+      hearts.classList.add("hit");
+    }
+    const streak=host.querySelector(".patrol-stats article:nth-child(2) .big");
+    if(streak)streak.textContent=patrol.streak;
+  }
+  function patrolDoneHtml(m) {
+    return `<div class="completion"><h3>Ronda ${patrol.wave} completada</h3>
+      <p><strong>+${patrol.lastReward} puntos · ${"★".repeat(patrol.stars)+"☆".repeat(3-patrol.stars)}</strong></p>
+      <p>${text(m.transfer[3])}</p><p>${patrolMilestone()}</p>${game.creditReward?`<p><strong>+${game.creditReward} CR</strong> por superar tu récord.</p>`:""}</div>
+      <div class="actions">${action("Siguiente ronda","next-patrol","primary")}</div>`;
+  }
+  function patrolFailHtml(m) {
+    return `<div class="completion"><h3>Turno terminado en la ronda ${patrol.wave}</h3>
+      <p><strong>${patrol.score} puntos</strong> · ${patrol.wave-1} rondas completadas.</p>
+      ${game.feedback?`<p>${text(game.feedback.message)}</p>`:""}<p><strong>Lección de la ronda.</strong> ${text(m.concept)}</p></div>
+      <div class="actions">${action("Empezar otro turno","reset-patrol","primary")}</div>`;
+  }
+  function changePatrol(actionName) {
+    if(actionName==="next-patrol") {
+      if(!patrol.awaiting)return;
+      patrol.wave=patrol.wave===Number.MAX_SAFE_INTEGER?1:patrol.wave+1;
+      patrol.awaiting=false;
+      patrol.stars=patrol.lastReward=patrol.roundMisses=0;
+      patrol.roundHinted=false;
+    } else {
+      const started=patrol.wave!==1||patrol.health!==3||patrol.awaiting;
+      if(started&&patrol.health>0&&!window.confirm("¿Reiniciar tu turno? Tus récords se conservan."))return;
+      archivePatrol();
+      patrol=newPatrol();
+    }
+    patrolMission=patrolGame=null;
+    savePatrol();
+    showView();
+    focusMission();
+  }
+
+  const text = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const same = (a,b) => a.length === b.length && a.every((n,i)=>n===b[i]);
+  const ride = (mission,a,b) => mission.edges.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+  const action = (title,id,extra="")=>`<button type="button" class="btn ${extra}" data-act="${id}">${title}</button>`;
+  const pressed = on=>`aria-pressed="${Boolean(on)}"`;
+  function positions(m) {
+    if (m.path.length===5) return [[12,28],[35,28],[61,28],[85,28],[85,74],[35,74]];
+    const pathPoints=[[15,31],[50,31],[85,31]];
+    const sidePoints=[[31,75],[68,75]];
+    return m.nodes.map((_,i)=>m.path.includes(i)?pathPoints[m.path.indexOf(i)]:sidePoints.shift());
+  }
+  const starsFor = run => Math.max(1, 3 - Number(run.hints.size>0) - Number(run.misses>0));
+  const getIndex = ()=>view==="practice" ? practiceIndex : view==="endless" ? patrol.wave-1 : index;
+  const nextFor = i => {
+    if (view==="practice") return i+1<missions.length ? i+1 : -1;
+    if (i+1<missions.length && isOpen(profile,i+1) && !profile.completed[i+1]) return i+1;
+    return firstOpen(profile);
+  };
+  function announce(message) {
+    notice.textContent = "";
+    notice.textContent = message;
+  }
+
+  function selectMission(i) {
+    if (!validIndex(i) || (view==="campaign" && !isOpen(profile,i))) return;
+    if (view==="practice") practiceIndex = i;
+    else {
+      index = i;
+      profile.last = i;
+      storeProfile();
+    }
+    if (!attempts[view].has(i)) attempts[view].set(i,fresh(i));
+    game = attempts[view].get(i);
+  }
+
+  function routeHtml(m) {
+    const last = game.route.at(-1);
+    const pts = positions(m);
+    const edges = m.edges.map(([a,b])=>{
+      const active=game.route.some((from,i)=>i>0&&((from===a&&game.route[i-1]===b)||(from===b&&game.route[i-1]===a)));
+      return `<span class="edge${active?" active":""}" data-from="${a}" data-to="${b}" aria-hidden="true"></span>`;
+    }).join("");
+    const nodes = m.nodes.map((n,j)=>`<button type="button" class="route-node" data-route="${j}" ${pressed(game.route.includes(j))} ${!ride(m,last,j)||game.route.includes(j)?"disabled":""} style="left:${pts[j][0]}%;top:${pts[j][1]}%">${text(n)}</button>`).join("");
+    const links = m.edges.map(([a,b])=>text(m.nodes[a])+" ↔ "+text(m.nodes[b])).join(" · ");
+    return `<h3>Traza la ruta desde ${text(m.nodes[m.path[0]])} hasta ${text(m.nodes[m.path.at(-1)])}</h3>
+      <div class="route-map">${edges}${nodes}</div>
+      <p class="route-path">Ruta: ${game.route.map(i=>text(m.nodes[i])).join(" → ")}</p>
+      <p class="route-key">Enlaces activos: ${links}</p>
+      <div>${game.route.length>1?action("Borrar último salto","route-back","quiet"):""}</div>`;
+  }
+
+  function drawEdges() {
+    const map = host.querySelector(".route-map");
+    if (!map) return;
+    const {width,height} = map.getBoundingClientRect();
+    const pts = positions(currentMission(getIndex()));
+    map.querySelectorAll(".edge").forEach(edge=>{
+      const [x,y]=pts[edge.dataset.from], [endX,endY]=pts[edge.dataset.to];
+      const dx=(endX-x)*width/100,dy=(endY-y)*height/100;
+      edge.style.left=x+"%";
+      edge.style.top=y+"%";
+      edge.style.width=Math.hypot(dx,dy)+"px";
+      edge.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;
+    });
+  }
+
+  function choice(title,attribute,value,on) {
+    return `<button type="button" class="choice" ${attribute}="${value}" ${pressed(on)}>${text(title)}</button>`;
+  }
+
+
+
+  function entryHtml(labels, values, kind) {
+    return `<div class="answer-grid">${labels.map((label,j)=>`<label class="answer-entry" for="${kind}-${j}"><span>${text(label)}</span>
+      <input id="${kind}-${j}" name="${kind}" data-entry="${j}" value="${text(values[j]??"")}" type="text" maxlength="72"
+      ${kind==="subnet"?"inputmode=\"decimal\"":""} spellcheck="false" autocomplete="off" autocapitalize="off"></label>`).join("")}</div>`;
+  }
+  function gridHtml(columns,rows,title) {
+    return `<div class="table-wrap"><table><caption>${text(title)}</caption><thead><tr>${columns.map(c=>`<th scope="col">${text(c)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${row.map(value=>`<td>${value===null?"<em>NULL</em>":text(value)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function extraHtml(m) {
+    if(m.type==="subnet") {
+      return `<p class="task-chip"><code>${text(m.ip)}/${m.prefix}</code></p><h3>Calcula los límites de la subred</h3>
+        <p class="sub">Usa puntos para separar los octetos de una IP. Escribe sin separadores la cantidad de IP.</p>
+        ${entryHtml(m.targets.map(k=>subnetLabels[k]),game.entries,"subnet")}`;
+    }
+    if(m.type==="trace") {
+      const lab=m.lab||traces[m.exercise];
+      return `<h3>Predice el resultado de cada paso</h3><pre class="code"><code>${text(lab.code)}</code></pre>
+        <p class="sub">${text(lab.style)}</p>${entryHtml(lab.labels,game.entries,"trace")}`;
+    }
+    const q=m.querySpec||queries[m.query], table=m.table||tables[m.dataset], activeFilters=m.filterMap||filters;
+    const sql=game.preview?.sql;
+    return `<h3>Construye y ejecuta una consulta de lectura</h3>${gridHtml(table.columns,table.rows,"Tabla de origen · "+m.dataset)}
+      <div class="query-controls">${q.fields.map((options,i)=>`<label class="answer-entry" for="query-${i}"><span>${["SELECT","WHERE","ORDER BY"][i]}</span>
+      <select id="query-${i}" data-query="${i}"><option value="">Elegir…</option>${options.map((option,j)=>{
+        const label=i===1?activeFilters[option][0]:option||"sin ordenar";
+        return `<option value="${j}" ${game.choices[i]===j?"selected":""}>${text(label)}</option>`;
+      }).join("")}</select></label>`).join("")}</div>
+      <div>${action("Ejecutar consulta","preview-query","quiet")}</div>
+      ${sql?`<pre class="code"><code>${text(sql)}</code></pre>${gridHtml(game.preview.columns,game.preview.rows,"Resultado · "+game.preview.rows.length+" filas")}`:""}`;
+  }
+  function executeQuery(m) {
+    if([0,1,2].some(i=>game.choices[i]===undefined)) {
+      report("Elige columnas, filtro y orden para ejecutar la consulta.");
+      return false;
+    }
+    game.preview=runQuery(m,game.choices);
+    game.feedback=null;
+    return true;
+  }
+  function validateExtra(m) {
+    if(m.type==="query") {
+      if(!executeQuery(m))return false;
+      const expected=(m.querySpec||queries[m.query]).answers;
+      const good=expected.filter((value,i)=>game.choices[i]===value).length;
+      if(good!==expected.length) {
+        report(good+" de "+expected.length+" cláusulas cumplen el objetivo. Compara la salida con lo que pide la misión.",true,true);
+        return false;
+      }
+      return true;
+    }
+    const lab=m.lab||traces[m.exercise];
+    const names=m.type==="subnet"?m.targets.map(k=>subnetLabels[k]):lab.labels;
+    if(names.some((_,i)=>!game.entries[i]?.trim())) {
+      report("Completa cada campo antes de verificar.");
+      return false;
+    }
+    const expected=m.type==="subnet"
+      ? m.targets.map(k=>subnetResult(m.ip,m.prefix)[k])
+      : lab.evaluate();
+    const wrong=names.filter((_,i)=>m.type==="subnet"
+      ? game.entries[i].trim()!==expected[i]
+      : !traceMatches(game.entries[i],expected[i]));
+    if(wrong.length) {
+      report("Revisa estos campos: "+wrong.join(", ")+".",true,true);
+      return false;
+    }
+    return true;
+  }
+  function showGuide() {
+    host.innerHTML=`<section class="panel content-panel"><h2>Guía de campo</h2>
+      <p class="sub">Ejemplos breves para aplicar los conceptos mientras juegas. Puedes volver a tu misión en cualquier momento.</p>
+      <div class="guide">${guide.map(([name,lesson,practice])=>`<details class="district"><summary>${text(name)}</summary>
+      <div class="lesson"><p>${text(lesson)}</p><p><strong>En práctica.</strong> ${text(practice)}</p></div></details>`).join("")}</div></section>`;
+  }
+
+  function applyHtml(m) {
+    switch(m.type) {
+      case "route": return routeHtml(m);
+      case "subnet":
+      case "query":
+      case "trace": return extraHtml(m);
+      case "logs": return `<h3>Selecciona ${m.keys.length} registros y fundamenta el diagnóstico</h3>
+        <div class="log-list">${m.logs.map((log,j)=>`<button type="button" class="log" data-log="${j}" ${pressed(game.marked.includes(j))}>${text(log)}</button>`).join("")}</div>
+        <p class="sub">${game.marked.length} de ${m.keys.length} registros seleccionados.</p>`;
+      case "order": return `<h3>Ordena el procedimiento</h3><p class="sub">Mueve las acciones hasta que el orden sea seguro y coherente.</p>
+        <div class="steps">${game.order.map((j,pos)=>`<div class="listitem"><span class="position">${pos+1}</span><span>${text(m.steps[j])}</span>
+        <span class="move"><button type="button" class="btn" data-move="${j},-1" aria-label="${text("Subir "+m.steps[j])}" ${pos===0?"disabled":""}>↑</button>
+        <button type="button" class="btn" data-move="${j},1" aria-label="${text("Bajar "+m.steps[j])}" ${pos===game.order.length-1?"disabled":""}>↓</button></span></div>`).join("")}</div>`;
+      case "config":
+      case "exam": return `<div class="fields">${m.fields.map(([title,options],j)=>`<fieldset class="field"><legend>${text(title)}</legend><div class="choices">
+        ${options.map((o,k)=>choice(o,"data-field",j+","+k,game.choices[j]===k)).join("")}</div></fieldset>`).join("")}</div>`;
+      case "code": {
+        const lab=codeLabs[m.task];
+        const expression=game.code===null?"/* selecciona una expresión */":lab.options[game.code];
+        return `<h3>Elige una expresión de retorno</h3><pre class="code"><code>${text(lab.sig)}\n  return ${text(expression)};\n}</code></pre>
+          <div class="choices">${lab.options.map((o,j)=>choice(o,"data-code",j,game.code===j)).join("")}</div>
+          ${game.results?`<div class="results">${game.results.map(({input,want,got,ok})=>`<p class="message ${ok?"ok":"error"}"><code>${text(input)}</code> · ${ok?"Correcto":`Se esperaba ${text(JSON.stringify(want))} y devolvió ${text(JSON.stringify(got))}`}</p>`).join("")}</div>`:""}`;
+      }
+      default: throw Error("Tipo de misión desconocido: "+m.type);
+    }
+  }
+
+  function transferHtml(m) {
+    const [question,answers] = m.transfer;
+    return `<p class="message ok"><strong>${m.type==="code"?`Pasaron las ${game.results.length} pruebas.`:"Situación estabilizada."}</strong> ${text(m.concept)}</p><h3>${text(question)}</h3>
+      <div class="choices">${answers.map((answer,j)=>choice(answer,"data-transfer",j,game.transfer===j)).join("")}</div>`;
+  }
+
+  function doneHtml(m,i) {
+    const next = nextFor(i);
+    const total = completedCount(profile);
+    const full = view==="campaign"&&total===missions.length;
+    const district = districtOf(i);
+    const districtDone = view==="campaign"&&Array.from({length:perDistrict},(_,j)=>profile.completed[district*perDistrict+j]).every(Boolean);
+    return `<div class="completion"><h3>${full?"Distrito 404 vuelve a operar":view==="practice"?"Práctica completada":"Misión completada"}</h3>
+      <p><strong>${"★".repeat(game.stars)+"☆".repeat(3-game.stars)} · ${game.stars} de 3 estrellas</strong></p>
+      <p>${text(m.transfer[3])}</p>
+      ${game.creditReward?`<p><strong>+${game.creditReward} CR</strong> para tu taller.</p>`:""}
+      ${districtDone&&district<districts.length-1?`<p>Nuevo distrito disponible: <strong>${text(districts[district+1][0])}</strong>.</p>`:""}
+      ${full?'<p>Superaste las dos campañas y la evaluación metropolitana.</p>':i===29&&view==="campaign"?'<p>Terminaste la evaluación inicial. El bloque avanzado se desbloquea al completar los seis distritos de primera guardia.</p>':""}</div>
+      <div class="actions">${next>=0?action("Siguiente misión","next","primary"):""}${action("Repetir misión","replay","quiet")}${full?action("Ver progreso","profile","quiet"):""}</div>`;
+  }
+
+  function showWorkspace(focusData) {
+    const workspace = host.querySelector("#workspace");
+    const i=getIndex(), m=currentMission(i);
+    if (!workspace || !game) return;
+    if (game.phase==="done") {
+      workspace.innerHTML=view==="endless"?patrolDoneHtml(m):doneHtml(m,i);
+    } else if(game.phase==="failed") {
+      workspace.innerHTML=patrolFailHtml(m);
+    } else {
+      const valid=game.phase==="apply"?
+        applyHtml(m):
+        transferHtml(m);
+      const hint=game.hints.has(game.phase)?`<p class="message"><strong>Pista.</strong> ${text(game.phase==="apply"?m.hint:m.concept)}</p>`:"";
+      workspace.innerHTML=`${valid}${hint}${game.feedback?`<p class="message ${game.feedback.error?"error":""}">${text(game.feedback.message)}</p>`:""}
+        <div class="actions">${action(game.phase==="transfer"?"Confirmar respuesta":m.type==="code"?"Ejecutar pruebas":"Verificar","validate","primary")}
+        ${!game.hints.has(game.phase)?action("Ver pista","hint","quiet"):""}</div>`;
+    }
+    drawEdges();
+    if (focusData) {
+      const desired=Array.from(workspace.querySelectorAll("button")).find(b=>Object.entries(focusData).every(([k,v])=>b.dataset[k]===v)&&!b.disabled)
+        || workspace.querySelector("button:not(:disabled)");
+      desired?.focus({preventScroll:true});
+    }
+  }
+
+  function showGame() {
+    const i=getIndex();
+    if (!attempts[view].has(i)) attempts[view].set(i,fresh(i));
+    game = attempts[view].get(i);
+    const d=districtOf(i), m=missions[i];
+    const menus=districts.map(([name,,,icon],k)=>{
+      const start=k*perDistrict;
+      const available=view==="practice"||isOpen(profile,start);
+      const count=missions.slice(start,start+perDistrict).filter((_,j)=>profile.completed[start+j]).length;
+      const buttons=missions.slice(start,start+perDistrict).map((mission,j)=>{
+        const id=start+j, stars=profile.completed[id];
+        return `<button type="button" class="mission" data-mission="${id}" ${available?"":"disabled"} ${id===i?'aria-current="true"':""}>
+          <i>${String(id+1).padStart(2,"0")}</i><span>${text(mission.title)}</span>${stars&&view==="campaign"?`<small aria-label="${stars} de 3 estrellas">${"★".repeat(stars)}</small>`:""}</button>`;
+      }).join("");
+      return `<details class="district" data-zone="${k}" ${k===d?"open":""}><summary><span aria-hidden="true">${icon}</span><span>${text(name)}</span><span>${view==="practice"?"":available?`${count}/5`:"🔒"}</span></summary>
+        <div class="mission-list">${buttons}</div></details>`;
+    }).join("");
+    host.innerHTML=`<div class="layout"><aside class="panel side" id="district-list" aria-labelledby="side-title"><h2 id="side-title">${view==="practice"?"Misiones de práctica":"Distritos"}</h2>${menus}</aside>
+      <section class="panel mission-pane" data-zone="${d}" aria-labelledby="mission-title"><div class="work-head">
+      <p class="kicker">${d<6?"Primera guardia":"Segunda guardia"} · ${text(districts[d][1])}</p><span class="badge">Misión ${i+1}</span><span class="badge">${labels[m.type]}</span>
+      <h2 id="mission-title" tabindex="-1">${text(m.title)}</h2><p>${text(m.brief)}</p>
+      ${view==="practice"?'<p class="sub">Práctica libre. El progreso de tu campaña se conserva.</p>':""}
+      <a class="mobile-jump" href="#district-list">Elegir distrito</a></div><div class="workspace" id="workspace"></div></section></div>`;
+    showWorkspace();
+  }
+
+  function showGlossary(query="") {
+    const needle=query.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+    const matches=Object.entries(glossary).filter(([term,definition])=>!needle||
+      (term+" "+definition).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(needle));
+    const articles=matches.map(([term,definition])=>`<article><h3>${text(term)}</h3><p>${text(definition)}</p></article>`).join("");
+    if (!host.querySelector("#glossary-search")) {
+      host.innerHTML=`<section class="panel content-panel"><h2>Glosario de guardia</h2><label class="sr-only" for="glossary-search">Buscar un término</label>
+        <input type="search" id="glossary-search" class="search" placeholder="Buscar: DNS, permisos, Git…"><div class="gloss" id="terms"></div></section>`;
+    }
+    host.querySelector("#terms").innerHTML=articles||'<p>No encontramos términos que coincidan.</p>';
+  }
+
+  function showProfile() {
+    const total=completedCount(profile), stars=Object.values(profile.completed).reduce((sum,n)=>sum+n,0);
+    const cleared=districts.filter((_,k)=>Array.from({length:perDistrict},(_,j)=>profile.completed[k*perDistrict+j]).every(Boolean)).length;
+    const awards=[
+      ["Primer servicio",total>=1,"Completa tu primera misión."],
+      ["Operador de red",Boolean(profile.completed[9]),"Completa «Una red para invitados»."],
+      ["Control de calidad",missions.filter((m,i)=>m.type==="code"&&profile.completed[i]).length===Object.keys(codeLabs).length,"Supera los seis laboratorios de código."],
+      ["Guardia de confianza",Boolean(profile.completed[19]),"Completa «La primera hora»."],
+      ["Primera guardia",Array.from({length:30},(_,i)=>profile.completed[i]).every(Boolean),"Completa los seis distritos iniciales."],
+      ["Analista de datos",missions.every((mission,i)=>mission.type!=="query"||profile.completed[i]),"Completa las cinco consultas de datos."],
+      ["Ciudad recuperada",total===missions.length,"Completa las "+missions.length+" misiones."],
+      ["Tres estrellas",stars===missions.length*3,"Consigue la máxima puntuación en cada misión."]
+    ];
+    host.innerHTML=`<section class="panel content-panel"><h2>Tu progreso</h2>
+      <div class="stats-grid"><article><strong class="big">${total} / ${missions.length}</strong>Misiones</article><article><strong class="big">${stars} / ${missions.length*3}</strong>Estrellas</article><article><strong class="big">${cleared} / ${districts.length}</strong>Distritos</article></div>
+      <h3>Insignias</h3><div class="gloss">${awards.map(([name,earned,description])=>`<article><h3>${earned?"✓ ":""}${text(name)}</h3><p>${text(description)} ${earned?"Conseguida.":"Pendiente."}</p></article>`).join("")}</div>
+      <h3>Copia de tu partida</h3><p class="sub">${persisted?"El avance de campaña se guarda en este navegador.":"El navegador bloquea el guardado local. Exporta una copia para conservar tu avance."} Puedes mover tu avance a otro dispositivo mediante un archivo JSON.</p>
+      <div class="actions">${action("Exportar progreso","export")}${action("Importar progreso","import")}</div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden><p id="save-message" role="status"></p></section>`;
+  }
+
+  function showView() {
+    const total=completedCount(profile);
+    document.querySelector("#hero-progress").textContent=total+" / "+missions.length;
+    document.querySelector("#progress-bar").max=missions.length;
+    document.querySelector("#progress-bar").value=total;
+    document.querySelectorAll("[data-view]").forEach(button=>{
+      if(button.dataset.view===view)button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    });
+    if(view==="glossary")showGlossary();
+    else if(view==="profile")showProfile();
+    else if(view==="guide")showGuide();
+    else if(view==="endless")showPatrol();
+    else if(view==="workshop")renderWorkshop();
+    else if(view==="ranks")rankBoard();
+    else if(view==="briefs")boardBriefs();
+    else showGame();
+  }
+
+  function report(message, error=false, penalize=false) {
+    if (penalize) {
+      game.misses++;
+      if(view==="endless")loseIntegrity();
+    }
+    game.feedback={message,error};
+    announce(message);
+  }
+
+  function validateApply(m) {
+    let ok=false;
+    switch(m.type) {
+      case "subnet":
+      case "query":
+      case "trace":
+        if(!validateExtra(m))return;
+        ok=true;
+        break;
+      case "route": {
+        if(game.route.at(-1)!==m.path.at(-1)) {
+          report("La ruta aún no termina en el destino indicado.",true,game.route.length>1);
+          return;
+        }
+        ok=same(game.route,m.path);
+        break;
+      }
+      case "logs": {
+        if(game.marked.length!==m.keys.length) {
+          report(`Selecciona exactamente ${m.keys.length} registros.`);
+          return;
+        }
+        ok=same([...game.marked].sort((a,b)=>a-b),[...m.keys].sort((a,b)=>a-b));
+        break;
+      }
+      case "order":
+        ok=game.order.every((n,i)=>n===i);
+        break;
+      case "config":
+      case "exam": {
+        if(m.fields.some((_,i)=>game.choices[i]===undefined)) {
+          report("Elige una opción para cada apartado antes de comprobar.");
+          return;
+        }
+        const count=m.fields.filter((field,i)=>game.choices[i]===field[2]).length;
+        if(count!==m.fields.length) {
+          report(`${count} de ${m.fields.length} decisiones correctas. Revisa el objetivo de cada configuración.`,true,true);
+          return;
+        }
+        ok=true;
+        break;
+      }
+      case "code": {
+        if(game.code===null) {
+          report("Selecciona una expresión antes de ejecutar las pruebas.");
+          return;
+        }
+        const lab=codeLabs[m.task], fn=lab.evaluate[game.code];
+        game.results=lab.tests.map(([input,args,want])=>{
+          const got=fn(...args);
+          return {input,want,got,ok:Object.is(want,got)};
+        });
+        ok=game.results.every(result=>result.ok);
+        if(!ok) {
+          report("Algunas pruebas fallaron. Compara los valores esperados con los obtenidos.",true,true);
+          return;
+        }
+        break;
+      }
+    }
+    if(ok) {
+      game.phase="transfer";
+      game.feedback=null;
+      announce(m.type==="code"?`Pasaron ${game.results.length} pruebas. Responde el cierre de la misión.`:"Objetivo logrado. Responde el cierre de la misión.");
+    } else {
+      report("La solución todavía no cumple el objetivo. Revisa las evidencias o usa una pista.",true,true);
+    }
+  }
+
+  function validateTransfer(m,i) {
+    if(game.transfer===null) {
+      report("Elige una respuesta antes de confirmar.");
+    } else if(game.transfer!==m.transfer[2]) {
+      report("Esa opción no aplica el concepto de la misión. Repasa la explicación del laboratorio.",true,true);
+    } else {
+      game.phase="done";
+      game.stars=starsFor(game);
+      if(view==="campaign") {
+        const previous=profile.completed[i]||0;
+        game.creditReward=(previous?0:25)+15*Math.max(0,game.stars-previous);
+        profile.completed[i]=Math.max(game.stars,previous);
+        profile.last=nextFor(i)<0?i:nextFor(i);
+        storeProfile();
+      } else if(view==="endless")finishPatrolRound();
+      announce(view==="endless"?"Ronda completada.":"Misión completada.");
+      showView();
+    }
+  }
+
+  function useBackup(actionName) {
+    const saveMessage=host.querySelector("#save-message");
+    if(actionName==="import") {
+      host.querySelector("#import-file").click();
+      return;
+    }
+    const blob=new Blob([JSON.stringify(profile,null,2)+"\n"],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="distrito-404-progreso.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    saveMessage.textContent="Copia de tu progreso preparada.";
+  }
+
+  function focusMission() {
+    const heading=host.querySelector("#mission-title");
+    heading?.focus({preventScroll:true});
+    heading?.scrollIntoView({block:"nearest"});
+  }
+
+  document.addEventListener("click",e=>{
+    const button=e.target.closest("button");
+    if(!button||button.disabled)return;
+    const data=button.dataset;
+    if(data.view) {
+      view=data.view;
+      showView();
+      return;
+    }
+    if(workshopClick(data))return;
+    if(data.act==="go-endless") {
+      view="endless";
+      showView();
+      return;
+    }
+    if("mission" in data) {
+      selectMission(Number(data.mission));
+      showView();
+      focusMission();
+      return;
+    }
+    const act=data.act;
+    if(act==="profile") {
+      view="profile";
+      showView();
+      return;
+    }
+    if(act==="export"||act==="import") {
+      useBackup(act);
+      return;
+    }
+    if(!playing())return;
+    if(view==="endless"&&(act==="next-patrol"||act==="reset-patrol")) {
+      changePatrol(act);
+      return;
+    }
+    const i=getIndex(),m=currentMission(i);
+    if(act==="replay"||act==="next") {
+      if(act==="replay") attempts[view].delete(i);
+      else {
+        const next=nextFor(i);
+        if(next<0)return;
+        selectMission(next);
+      }
+      showView();
+      focusMission();
+      return;
+    }
+    if(game.phase==="done"||game.phase==="failed")return;
+    if(act==="validate") {
+      const previousPhase=game.phase;
+      if(previousPhase==="apply")validateApply(m);
+      else validateTransfer(m,i);
+      showWorkspace(previousPhase===game.phase?data:{phase:"changed"});
+      return;
+    }
+    if(act==="preview-query") {
+      if(executeQuery(m))announce("Consulta ejecutada. "+game.preview.rows.length+" filas en el resultado.");
+      showWorkspace(data);
+      return;
+    }
+    if(act==="hint") {
+      game.hints.add(game.phase);
+      if(view==="endless") {
+        patrol.roundHinted=true;
+        savePatrol();
+      }
+      announce(game.phase==="apply"?m.hint:m.concept);
+    } else if(act==="route-back") {
+      if(game.route.length>1)game.route.pop();
+    } else if("route" in data) {
+      const n=Number(data.route);
+      if(!game.route.includes(n)&&ride(m,game.route.at(-1),n))game.route.push(n);
+    } else if("log" in data) {
+      const n=Number(data.log);
+      if(game.marked.includes(n))game.marked=game.marked.filter(j=>j!==n);
+      else game.marked.push(n);
+    } else if("move" in data) {
+      const [n,delta]=data.move.split(",").map(Number), pos=game.order.indexOf(n), next=pos+delta;
+      if(next>=0&&next<game.order.length)[game.order[pos],game.order[next]]=[game.order[next],game.order[pos]];
+    } else if("field" in data) {
+      const [field,option]=data.field.split(",").map(Number);
+      game.choices[field]=option;
+    } else if("code" in data) {
+      game.code=Number(data.code);
+      game.results=null;
+    } else if("transfer" in data) {
+      game.transfer=Number(data.transfer);
+    } else return;
+    game.feedback=null;
+    showWorkspace(data);
+  });
+
+  host.addEventListener("submit",event=>{
+    if(view!=="workshop"||event.target.id!=="alias-form")return;
+    event.preventDefault();
+    const name=event.target.elements.alias.value.trim().slice(0,25);
+    if(!name)return;
+    workshop.name=name;
+    roomMessage=saveWorkshop()?"Nombre guardado.":"El navegador no pudo guardar el nombre.";
+    renderWorkshop();
+    host.querySelector("#call-sign")?.focus({preventScroll:true});
+  });
+  host.addEventListener("input",e=>{
+    if(e.target.id==="glossary-search")showGlossary(e.target.value);
+    if(playing()&&e.target.dataset.entry!==undefined){
+      game.entries[Number(e.target.dataset.entry)]=e.target.value;
+    }
+  });
+  host.addEventListener("change",async e=>{
+    if (playing()&&e.target.dataset.query!==undefined) {
+      const field=Number(e.target.dataset.query);
+      if(e.target.value==="")delete game.choices[field];
+      else game.choices[field]=Number(e.target.value);
+      game.preview=null;
+      game.feedback=null;
+      showWorkspace();
+      host.querySelector("#query-"+field)?.focus({preventScroll:true});
+      return;
+    }
+    if(e.target.id!=="import-file"||!e.target.files?.[0])return;
+    const file=e.target.files[0];
+    e.target.value="";
+    try {
+      if(file.size>64000)throw Error("El archivo excede el tamaño de una partida.");
+      const imported=validateProfile(JSON.parse(await file.text()));
+      if(!imported)throw Error("El archivo no contiene una partida válida de Distrito 404.");
+      for(const [n,stars] of Object.entries(imported.completed)) {
+        profile.completed[n]=Math.max(profile.completed[n]||0,stars);
+      }
+      index=firstOpen(profile);
+      if(index<0)index=imported.last;
+      profile.last=index;
+      storeProfile();
+      showView();
+      const target=host.querySelector("#save-message");
+      if(target)target.textContent="Progreso combinado correctamente. Se conservaron tus mejores estrellas.";
+    } catch {
+      const target=host.querySelector("#save-message");
+      if(target)target.textContent="El archivo no es una copia de progreso válida.";
+    }
+  });
+  host.addEventListener("keydown",event=>{
+    if(event.key==="Enter"&&event.target.dataset.entry!==undefined){
+      event.preventDefault();
+      host.querySelector('[data-act="validate"]')?.click();
+    }
+  });
+  window.addEventListener("resize",drawEdges);
+  storeProfile();
+  drawDistrictCity(document.querySelector("#district-city"));
+  showView();
+
+  return {economy,acquire,executeQuery,validateExtra,validateProfile,isOpen,firstOpen,starsFor,selectMission,validateApply,validateTransfer,nextFor,
+    setView:v=>{view=v;}, current:()=>({game,profile,index,practiceIndex,patrol,records,patrolMission,workshop})};
+};
+
+launchDistrito404();
+</script>
+</body>
+</html>
