@@ -1,0 +1,64 @@
+DISTRITO 404
+=============
+
+Juego educativo en español sobre redes, desarrollo de software y ciberseguridad defensiva.
+Incluye dos campañas con 60 misiones en 12 distritos, un modo infinito, una guía de campo y un glosario de 44 conceptos.
+
+CÓMO EMPEZAR
+
+1. Extrae el archivo ZIP en una carpeta de tu dispositivo.
+2. Abre index.html en un navegador moderno.
+3. En Campaña, selecciona la misión inicial. Cada distrito requiere completar las cinco misiones del distrito anterior.
+4. En cada misión, resuelve el laboratorio y responde la pregunta de cierre. Puedes usar pistas o repetir la misión.
+5. Visita Guía cuando quieras ver un ejemplo explicado. Tu misión sigue abierta al cambiar de sección.
+
+Funciona sin instalación, sin conexión y sin una cuenta. Campaña y Laboratorio se controlan con ratón, pantalla táctil o teclado.
+El Laboratorio permite explorar todas las misiones; la práctica no cambia las estrellas ni los desbloqueos de Campaña.
+
+TURNO INFINITO
+
+Entra en Turno infinito para jugar rondas generadas con subredes, rutas, consultas, trazado de código, registros y permisos.
+Empiezas con tres corazones y sin reloj. Una respuesta incorrecta resta uno. Las pistas no restan corazones y reducen la puntuación de una ronda perfecta.
+Cada cinco rondas completadas recuperas un corazón si te falta alguno. La dificultad y la variedad de los datos cambian conforme avanzas.
+El turno se guarda al entrar, al usar una pista, al cometer un error y al completar o avanzar de ronda.
+Al cerrar el juego, el turno se reanuda desde el inicio de la ronda pendiente. Las rondas completadas, puntos, racha, corazones y récords quedan guardados.
+Los récords del turno se guardan en el navegador. El archivo JSON de exportación en Progreso corresponde a la campaña.
+
+TALLER, CRÉDITOS Y TABLÓN
+
+En Taller puedes cambiar el nombre del personaje y comprar o equipar objetos en 11 categorías.
+Hay 55 objetos, incluidos componentes, laptop, monitor, escritorio, silla, ropa, iluminación, herramientas y fichas de habilidades.
+La escena pixel art del taller cambia al equipar prendas, accesorios, muebles y dispositivos. Los botones debajo de la escena abren su categoría de tienda.
+Cada misión completada por primera vez da 25 créditos y cada estrella nueva da 15. Superar tu máximo de rondas en Turno infinito da 20 créditos por ronda de avance.
+Las partidas anteriores reciben créditos por los logros que ya tenían guardados. Las fichas de herramientas y habilidades dan ayudas educativas. La decoración y el equipo no cambian la dificultad ni el ranking.
+Récords muestra tus mejores turnos terminados en este navegador. Taller y Récords se guardan localmente.
+Tablón muestra una selección rotativa de consejos de redes, desarrollo, datos, seguridad, operaciones e IA. Los botones de práctica abren el ejercicio relacionado.
+
+QUÉ VAS A APRENDER
+
+01 Biblioteca Central · redes locales, diagnóstico de enlace, DHCP, condiciones y mínimo privilegio.
+02 Puerto de Datos · enrutamiento, direcciones dinámicas, DNS, TLS y segmentación.
+03 Taller Municipal · normalización, casos límite, respuestas de API, Git y pruebas de regresión.
+04 Centro de Operaciones · correo sospechoso, MFA, correlación de evidencias, permisos y contención.
+05 Hospital Aurora · copias, monitoreo, privacidad, capacidad y reversión.
+06 Distrito 404 · rutas alternativas, validación de datos, gestión de secretos, recuperación y evaluación final.
+07 Observatorio de Redes · cálculo IPv4, tamaño de bloque, rangos usables y rutas de respaldo.
+08 Archivo Abierto · construcción y ejecución de consultas de lectura, filtros, NULL y relaciones.
+09 Estación de Compilación · acumuladores, índices, tipos, arreglos y respuestas asíncronas.
+10 Nube Municipal · colas, reintentos, idempotencia, monitoreo y migraciones compatibles.
+11 Sala de Respuesta · cronologías, cadena de custodia, RPO, RTO, actualizaciones y autorización por recurso.
+12 Anillo Metropolitano · evaluación avanzada de redes, datos, sistemas y recuperación coordinada.
+
+GUARDAR Y MOVER TU PARTIDA
+
+El progreso de las misiones completadas y sus estrellas se guarda en el navegador, cuando el almacenamiento local está disponible.
+Las copias JSON del juego original son compatibles con la versión ampliada.
+En Progreso puedes exportar un JSON. Puedes importarlo desde otra copia de Distrito 404 y se conservará tu mejor puntuación por misión.
+La misión que estés resolviendo se conserva al cambiar de sección mientras el juego siga abierto. Termina la misión antes de cerrar si quieres conservar ese avance.
+Si mueves index.html o cambias de navegador, usa la copia JSON para llevarte el avance.
+
+ENTORNO DE PRÁCTICA
+
+Los equipos, cuentas, registros y sistemas son ficticios. Las prácticas se ejecutan dentro del juego y no acceden a redes ni servicios reales.
+Los ejercicios de código ejecutan funciones predefinidas con entradas de prueba. El juego no requiere descargar bibliotecas ni multimedia.
+Las consultas de SQL se construyen con cláusulas predefinidas y se ejecutan sobre tablas ficticias dentro del juego. La pantalla muestra tanto la consulta como las filas resultantes.
